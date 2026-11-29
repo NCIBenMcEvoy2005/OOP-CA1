@@ -7,8 +7,6 @@ package members;
  *
  * 29/11/2026
  *
- * @reference Written with GenAI help, following the class examples Manager.java (EmployeeArrayObj
- *            and EmployeeApp2) and Lecturer.java (CollegeExample)
  * @author Isabelly Berlezi, 25118935
  *
  */
@@ -16,7 +14,8 @@ package members;
 public class Member extends Person implements Donor {
     private double donation;
 
-    // makes a member: super() lets Person set the name and email, then the donation is set here
+    // makes a member: super() lets Person set the name and email, then the donation
+    // is set here
     public Member(String name, String email, double donation) {
         super(name, email);
         this.donation = donation;
@@ -33,7 +32,8 @@ public class Member extends Person implements Donor {
         this.donation = donation;
     }
 
-    // overrides details() from Person to add the donation (polymorphism); %.2f shows two decimals, e.g. 10.50
+    // overrides details() from Person to add the donation (polymorphism); %.2f
+    // shows two decimals, e.g. 10.50
     @Override
     public String details() {
         return "MEMBER\n" + super.details() + "\nMonthly donation: €" + String.format("%.2f", donation);

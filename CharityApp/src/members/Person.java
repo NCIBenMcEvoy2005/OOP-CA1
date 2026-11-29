@@ -9,8 +9,6 @@ import java.io.Serializable;
  *
  * 29/11/2026
  *
- * @reference Written with GenAI help, following the class examples Person.java (CollegeExample),
- *            Employee.java (EmployeeArrayObj) and Employee.java (WritingToFileObj)
  * @author Isabelly Berlezi, 25118935
  *
  */
@@ -44,7 +42,8 @@ public abstract class Person implements Serializable {
         this.email = email;
     }
 
-    // returns the details every person has, one per line; Member and Volunteer override it to add their own
+    // returns the details every person has, one per line; Member and Volunteer
+    // override it to add their own
     public String details() {
         return "Name: " + name + "\nEmail: " + email;
     }

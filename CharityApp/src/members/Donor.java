@@ -7,7 +7,6 @@ package members;
  *
  * 29/11/2026
  *
- * @reference Written with GenAI help, following the class example Payable.java (EmployeeApp2)
  * @author Isabelly Berlezi, 25118935
  *
  */

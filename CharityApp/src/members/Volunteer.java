@@ -7,8 +7,6 @@ package members;
  *
  * 29/11/2026
  *
- * @reference Written with GenAI help, following the class examples Manager.java (EmployeeArrayObj)
- *            and Lecturer.java (CollegeExample)
  * @author Isabelly Berlezi, 25118935
  *
  */
@@ -16,7 +14,8 @@ package members;
 public class Volunteer extends Person {
     private String skills;
 
-    // makes a volunteer: super() lets Person set the name and email, then the skills are set here
+    // makes a volunteer: super() lets Person set the name and email, then the
+    // skills are set here
     public Volunteer(String name, String email, String skills) {
         super(name, email);
         this.skills = skills;

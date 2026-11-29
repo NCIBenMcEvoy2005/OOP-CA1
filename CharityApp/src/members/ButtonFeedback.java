@@ -13,8 +13,7 @@ import javax.swing.event.ChangeListener;
  *
  * 29/11/2026
  *
- * @reference Written with GenAI help; the listener is written like the one in the class example
- *            AppGUI.java (GUIexampleShop)
+ * @reference Written with GenAI help, styling the buttons;
  * @author Isabelly Berlezi, 25118935
  *
  */
@@ -22,12 +21,14 @@ import javax.swing.event.ChangeListener;
 // the mouse is over it and more while it is pressed, then goes back to the colour set in the GUI Builder.
 public class ButtonFeedback {
 
-    // adds the feedback to one button; its own colour is read here, so the colours stay in the GUI Builder
+    // adds the feedback to one button; its own colour is read here, so the colours
+    // stay in the GUI Builder
     public static void add(JButton button) {
         Color normal = button.getBackground();
-        Color hover = shade(button, 0.2);   // 20% of the way to white or black
+        Color hover = shade(button, 0.2); // 20% of the way to white or black
         Color pressed = shade(button, 0.4); // 40% of the way
-        // like the ActionListener in AppGUI hears clicks, a ChangeListener hears every change to the button
+        // like the ActionListener in AppGUI hears clicks, a ChangeListener hears every
+        // change to the button
         button.addChangeListener(new ChangeListener() {
             // checks what the mouse is doing to the button and shows the matching colour
             @Override
@@ -35,7 +36,7 @@ public class ButtonFeedback {
                 ButtonModel state = button.getModel();
                 if (state.isPressed() && state.isArmed()) { // pressed, with the mouse still on it
                     button.setBackground(pressed);
-                } else if (state.isRollover()) {           // the mouse is over it
+                } else if (state.isRollover()) { // the mouse is over it
                     button.setBackground(hover);
                 } else {
                     button.setBackground(normal);
@@ -44,7 +45,8 @@ public class ButtonFeedback {
         });
     }
 
-    // moves the button's colour part of the way to white, or to black when its text is the lighter
+    // moves the button's colour part of the way to white, or to black when its text
+    // is the lighter
     // colour, so the text always stays easy to read
     private static Color shade(JButton button, double amount) {
         Color colour = button.getBackground();
