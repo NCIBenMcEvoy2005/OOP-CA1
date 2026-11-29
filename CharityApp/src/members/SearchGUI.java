@@ -74,6 +74,7 @@ public class SearchGUI extends javax.swing.JFrame {
         searchBTN.setForeground(new java.awt.Color(0, 74, 173));
         searchBTN.setText("Search");
         searchBTN.setContentAreaFilled(false);
+        searchBTN.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         searchBTN.setOpaque(true);
         searchBTN.addActionListener(this::searchBTNActionPerformed);
 
@@ -82,6 +83,7 @@ public class SearchGUI extends javax.swing.JFrame {
         deleteBTN.setForeground(new java.awt.Color(0, 74, 173));
         deleteBTN.setText("Delete");
         deleteBTN.setContentAreaFilled(false);
+        deleteBTN.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         deleteBTN.setOpaque(true);
         deleteBTN.addActionListener(this::deleteBTNActionPerformed);
 
@@ -90,6 +92,7 @@ public class SearchGUI extends javax.swing.JFrame {
         displayAllBTN.setForeground(new java.awt.Color(0, 74, 173));
         displayAllBTN.setText("Display All");
         displayAllBTN.setContentAreaFilled(false);
+        displayAllBTN.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         displayAllBTN.setOpaque(true);
         displayAllBTN.addActionListener(this::displayAllBTNActionPerformed);
 
@@ -98,6 +101,7 @@ public class SearchGUI extends javax.swing.JFrame {
         backBTN.setForeground(new java.awt.Color(255, 250, 236));
         backBTN.setText("< Back");
         backBTN.setContentAreaFilled(false);
+        backBTN.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         backBTN.setOpaque(true);
         backBTN.addActionListener(this::backBTNActionPerformed);
 
@@ -106,6 +110,7 @@ public class SearchGUI extends javax.swing.JFrame {
         saveBTN.setForeground(new java.awt.Color(0, 74, 173));
         saveBTN.setText("Save");
         saveBTN.setContentAreaFilled(false);
+        saveBTN.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         saveBTN.setOpaque(true);
         saveBTN.addActionListener(this::saveBTNActionPerformed);
 
@@ -114,6 +119,7 @@ public class SearchGUI extends javax.swing.JFrame {
         loadBTN.setForeground(new java.awt.Color(0, 74, 173));
         loadBTN.setText("Load");
         loadBTN.setContentAreaFilled(false);
+        loadBTN.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         loadBTN.setOpaque(true);
         loadBTN.addActionListener(this::loadBTNActionPerformed);
 

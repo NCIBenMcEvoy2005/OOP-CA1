@@ -62,6 +62,7 @@ public class MainGUI extends javax.swing.JFrame {
         membersBTN.setForeground(new java.awt.Color(0, 74, 173));
         membersBTN.setText("Members");
         membersBTN.setContentAreaFilled(false);
+        membersBTN.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         membersBTN.setOpaque(true);
         membersBTN.addActionListener(this::membersBTNActionPerformed);
 
@@ -73,6 +74,7 @@ public class MainGUI extends javax.swing.JFrame {
         exitBTN.setForeground(new java.awt.Color(255, 250, 236));
         exitBTN.setText("Exit");
         exitBTN.setContentAreaFilled(false);
+        exitBTN.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         exitBTN.setOpaque(true);
         exitBTN.addActionListener(this::exitBTNActionPerformed);
 
@@ -81,6 +83,7 @@ public class MainGUI extends javax.swing.JFrame {
         informationBTN.setForeground(new java.awt.Color(0, 74, 173));
         informationBTN.setText("Information");
         informationBTN.setContentAreaFilled(false);
+        informationBTN.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         informationBTN.setOpaque(true);
         informationBTN.addActionListener(this::informationBTNActionPerformed);
 
@@ -89,6 +92,7 @@ public class MainGUI extends javax.swing.JFrame {
         eventsBTN.setForeground(new java.awt.Color(0, 74, 173));
         eventsBTN.setText("Events");
         eventsBTN.setContentAreaFilled(false);
+        eventsBTN.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         eventsBTN.setOpaque(true);
         eventsBTN.addActionListener(this::eventsBTNActionPerformed);
 

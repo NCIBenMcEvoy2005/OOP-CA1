@@ -89,6 +89,7 @@ public class RegisterGUI extends javax.swing.JFrame {
         addMemberBTN.setForeground(new java.awt.Color(0, 74, 173));
         addMemberBTN.setText("Add Member");
         addMemberBTN.setContentAreaFilled(false);
+        addMemberBTN.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         addMemberBTN.setOpaque(true);
         addMemberBTN.addActionListener(this::addMemberBTNActionPerformed);
 
@@ -97,6 +98,7 @@ public class RegisterGUI extends javax.swing.JFrame {
         addVolunteerBTN.setForeground(new java.awt.Color(0, 74, 173));
         addVolunteerBTN.setText("Add Volunteer");
         addVolunteerBTN.setContentAreaFilled(false);
+        addVolunteerBTN.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         addVolunteerBTN.setOpaque(true);
         addVolunteerBTN.addActionListener(this::addVolunteerBTNActionPerformed);
 
@@ -105,6 +107,7 @@ public class RegisterGUI extends javax.swing.JFrame {
         viewRecordsBTN.setForeground(new java.awt.Color(0, 74, 173));
         viewRecordsBTN.setText("🔍 VIEW RECORDS ");
         viewRecordsBTN.setContentAreaFilled(false);
+        viewRecordsBTN.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         viewRecordsBTN.setOpaque(true);
         viewRecordsBTN.addActionListener(this::viewRecordsBTNActionPerformed);
 
@@ -113,6 +116,7 @@ public class RegisterGUI extends javax.swing.JFrame {
         backBTN.setForeground(new java.awt.Color(255, 250, 236));
         backBTN.setText("< Back");
         backBTN.setContentAreaFilled(false);
+        backBTN.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         backBTN.setOpaque(true);
         backBTN.addActionListener(this::backBTNActionPerformed);
 
