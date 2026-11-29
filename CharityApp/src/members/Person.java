@@ -44,8 +44,8 @@ public abstract class Person implements Serializable {
         this.email = email;
     }
 
-    // returns the details every person has; Member and Volunteer override it to add their own
+    // returns the details every person has, one per line; Member and Volunteer override it to add their own
     public String details() {
-        return "Name: " + name + ", email: " + email;
+        return "Name: " + name + "\nEmail: " + email;
     }
 }

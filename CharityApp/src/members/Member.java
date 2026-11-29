@@ -33,9 +33,9 @@ public class Member extends Person implements Donor {
         this.donation = donation;
     }
 
-    // overrides details() from Person to add the donation (polymorphism)
+    // overrides details() from Person to add the donation (polymorphism); %.2f shows two decimals, e.g. 10.50
     @Override
     public String details() {
-        return "Member - " + super.details() + ", monthly donation: " + donation;
+        return "MEMBER\n" + super.details() + "\nMonthly donation: €" + String.format("%.2f", donation);
     }
 }

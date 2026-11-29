@@ -34,6 +34,6 @@ public class Volunteer extends Person {
     // overrides details() from Person to add the skills (polymorphism)
     @Override
     public String details() {
-        return "Volunteer - " + super.details() + ", skills: " + skills;
+        return "VOLUNTEER\n" + super.details() + "\nSkills: " + skills;
     }
 }

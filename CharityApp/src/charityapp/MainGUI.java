@@ -15,7 +15,7 @@ import members.RegisterGUI;
  *
  * 29/11/2026
  *
- * @reference Written with GenAI help: the logo, fonts, Exit button (as in the class example
+ * @reference Written with GenAI help: the logo, fonts, colours, Exit button (as in the class example
  *            PetitionGUI.java), the Members and Events button code (adapted from the class example
  *            EmployeeApp.java) and the comments
  * @author Isabelly Berlezi, 25118935
@@ -30,6 +30,7 @@ public class MainGUI extends javax.swing.JFrame {
      */
     public MainGUI() {
         initComponents();
+        getContentPane().setBackground(new java.awt.Color(255, 250, 236)); // cream page; set here because the content pane covers the frame
     }
 
     /**
@@ -52,25 +53,34 @@ public class MainGUI extends javax.swing.JFrame {
         setTitle("Charity Management App");
 
         titleLBL.setFont(new java.awt.Font("SansSerif", 1, 24)); // NOI18N
+        titleLBL.setForeground(new java.awt.Color(214, 58, 49));
         titleLBL.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         titleLBL.setText("Charity Management App");
 
+        membersBTN.setBackground(new java.awt.Color(255, 196, 108));
         membersBTN.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
+        membersBTN.setForeground(new java.awt.Color(0, 74, 173));
         membersBTN.setText("Members");
         membersBTN.addActionListener(this::membersBTNActionPerformed);
 
         logoLBL.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         logoLBL.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/logo.png"))); // NOI18N
 
+        exitBTN.setBackground(new java.awt.Color(0, 74, 173));
         exitBTN.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
+        exitBTN.setForeground(new java.awt.Color(255, 250, 236));
         exitBTN.setText("Exit");
         exitBTN.addActionListener(this::exitBTNActionPerformed);
 
+        informationBTN.setBackground(new java.awt.Color(255, 196, 108));
         informationBTN.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
+        informationBTN.setForeground(new java.awt.Color(0, 74, 173));
         informationBTN.setText("Information");
         informationBTN.addActionListener(this::informationBTNActionPerformed);
 
+        eventsBTN.setBackground(new java.awt.Color(255, 196, 108));
         eventsBTN.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
+        eventsBTN.setForeground(new java.awt.Color(0, 74, 173));
         eventsBTN.setText("Events");
         eventsBTN.addActionListener(this::eventsBTNActionPerformed);
 

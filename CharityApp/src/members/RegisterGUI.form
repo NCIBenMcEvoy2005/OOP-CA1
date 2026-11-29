@@ -109,6 +109,9 @@
         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
           <Font name="SansSerif" size="24" style="1"/>
         </Property>
+        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+          <Color blue="31" green="3a" red="d6" type="rgb"/>
+        </Property>
         <Property name="text" type="java.lang.String" value="Add member"/>
       </Properties>
     </Component>
@@ -116,6 +119,9 @@
       <Properties>
         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
           <Font name="SansSerif" size="14" style="0"/>
+        </Property>
+        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+          <Color blue="ad" green="4a" red="0" type="rgb"/>
         </Property>
         <Property name="text" type="java.lang.String" value="NAME:"/>
       </Properties>
@@ -126,6 +132,9 @@
       <Properties>
         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
           <Font name="SansSerif" size="14" style="0"/>
+        </Property>
+        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+          <Color blue="ad" green="4a" red="0" type="rgb"/>
         </Property>
         <Property name="text" type="java.lang.String" value="EMAIL:"/>
       </Properties>
@@ -140,6 +149,9 @@
         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
           <Font name="SansSerif" size="14" style="0"/>
         </Property>
+        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+          <Color blue="ad" green="4a" red="0" type="rgb"/>
+        </Property>
         <Property name="text" type="java.lang.String" value="DONATION:"/>
       </Properties>
     </Component>
@@ -149,6 +161,9 @@
       <Properties>
         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
           <Font name="SansSerif" size="14" style="0"/>
+        </Property>
+        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+          <Color blue="ad" green="4a" red="0" type="rgb"/>
         </Property>
         <Property name="text" type="java.lang.String" value="SKILLS:"/>
       </Properties>
@@ -160,8 +175,14 @@
     </Component>
     <Component class="javax.swing.JButton" name="addMemberBTN">
       <Properties>
+        <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+          <Color blue="59" green="de" red="ff" type="rgb"/>
+        </Property>
         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
           <Font name="SansSerif" size="14" style="0"/>
+        </Property>
+        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+          <Color blue="ad" green="4a" red="0" type="rgb"/>
         </Property>
         <Property name="text" type="java.lang.String" value="Add Member"/>
       </Properties>
@@ -171,8 +192,14 @@
     </Component>
     <Component class="javax.swing.JButton" name="addVolunteerBTN">
       <Properties>
+        <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+          <Color blue="59" green="de" red="ff" type="rgb"/>
+        </Property>
         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
           <Font name="SansSerif" size="14" style="0"/>
+        </Property>
+        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+          <Color blue="ad" green="4a" red="0" type="rgb"/>
         </Property>
         <Property name="text" type="java.lang.String" value="Add Volunteer"/>
       </Properties>
@@ -182,8 +209,14 @@
     </Component>
     <Component class="javax.swing.JButton" name="viewRecordsBTN">
       <Properties>
+        <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+          <Color blue="6c" green="c4" red="ff" type="rgb"/>
+        </Property>
         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
           <Font name="SansSerif" size="14" style="0"/>
+        </Property>
+        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+          <Color blue="ad" green="4a" red="0" type="rgb"/>
         </Property>
         <Property name="text" type="java.lang.String" value="\ud83d\udd0d VIEW RECORDS " containsInvalidXMLChars="true"/>
       </Properties>
@@ -193,8 +226,14 @@
     </Component>
     <Component class="javax.swing.JButton" name="backBTN">
       <Properties>
+        <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+          <Color blue="ad" green="4a" red="0" type="rgb"/>
+        </Property>
         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
           <Font name="SansSerif" size="14" style="0"/>
+        </Property>
+        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+          <Color blue="ec" green="fa" red="ff" type="rgb"/>
         </Property>
         <Property name="text" type="java.lang.String" value="&lt; Back"/>
       </Properties>

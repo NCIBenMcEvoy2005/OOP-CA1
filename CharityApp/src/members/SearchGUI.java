@@ -13,9 +13,9 @@ import javax.swing.JOptionPane;
  *
  * 29/11/2026
  *
- * @reference Written with GenAI help: the logo and fonts, the constructor, the Search, Delete, Display All,
- *            Save and Load button code (following the class examples EmpGUI.java and FileApp.java)
- *            and the comments
+ * @reference Written with GenAI help: the logo, fonts, colours and list box style, the constructor, the Search,
+ *            Delete, Display All, Save and Load button code (following the class examples EmpGUI.java and
+ *            FileApp.java) and the comments
  * @author Isabelly Berlezi, 25118935
  *
  */
@@ -29,7 +29,10 @@ public class SearchGUI extends javax.swing.JFrame {
      */
     public SearchGUI() {
         initComponents();
+        getContentPane().setBackground(new java.awt.Color(255, 250, 236)); // cream page; set here because the content pane covers the frame
+        jScrollPane1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 74, 173), 2)); // blue frame around the list
         manager = MemberManager.getInstance(); // the one list the whole app shares (singleton)
+        displayTA.setText(manager.displayAll()); // the list shows as soon as the screen opens
     }
 
     /**
@@ -58,38 +61,57 @@ public class SearchGUI extends javax.swing.JFrame {
         setTitle("Members List");
 
         titleLBL.setFont(new java.awt.Font("SansSerif", 1, 24)); // NOI18N
+        titleLBL.setForeground(new java.awt.Color(214, 58, 49));
         titleLBL.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         titleLBL.setText("Members List");
 
         nameLBL.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
+        nameLBL.setForeground(new java.awt.Color(0, 74, 173));
         nameLBL.setText("NAME:");
 
+        searchBTN.setBackground(new java.awt.Color(255, 222, 89));
         searchBTN.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
+        searchBTN.setForeground(new java.awt.Color(0, 74, 173));
         searchBTN.setText("Search");
         searchBTN.addActionListener(this::searchBTNActionPerformed);
 
+        deleteBTN.setBackground(new java.awt.Color(255, 222, 89));
         deleteBTN.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
+        deleteBTN.setForeground(new java.awt.Color(0, 74, 173));
         deleteBTN.setText("Delete");
         deleteBTN.addActionListener(this::deleteBTNActionPerformed);
 
+        displayAllBTN.setBackground(new java.awt.Color(255, 222, 89));
         displayAllBTN.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
+        displayAllBTN.setForeground(new java.awt.Color(0, 74, 173));
         displayAllBTN.setText("Display All");
         displayAllBTN.addActionListener(this::displayAllBTNActionPerformed);
 
+        backBTN.setBackground(new java.awt.Color(0, 74, 173));
         backBTN.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
+        backBTN.setForeground(new java.awt.Color(255, 250, 236));
         backBTN.setText("< Back");
         backBTN.addActionListener(this::backBTNActionPerformed);
 
+        saveBTN.setBackground(new java.awt.Color(255, 222, 89));
         saveBTN.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
+        saveBTN.setForeground(new java.awt.Color(0, 74, 173));
         saveBTN.setText("Save");
         saveBTN.addActionListener(this::saveBTNActionPerformed);
 
+        loadBTN.setBackground(new java.awt.Color(255, 222, 89));
         loadBTN.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
+        loadBTN.setForeground(new java.awt.Color(0, 74, 173));
         loadBTN.setText("Load");
         loadBTN.addActionListener(this::loadBTNActionPerformed);
 
         displayTA.setColumns(20);
+        displayTA.setEditable(false);
+        displayTA.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
+        displayTA.setLineWrap(true);
         displayTA.setRows(5);
+        displayTA.setWrapStyleWord(true);
+        displayTA.setMargin(new java.awt.Insets(10, 12, 10, 12));
         jScrollPane1.setViewportView(displayTA);
 
         logoLBL.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/logo_small.png"))); // NOI18N
@@ -144,7 +166,7 @@ public class SearchGUI extends javax.swing.JFrame {
                     .addComponent(deleteBTN)
                     .addComponent(displayAllBTN))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 197, Short.MAX_VALUE)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 260, Short.MAX_VALUE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(backBTN)

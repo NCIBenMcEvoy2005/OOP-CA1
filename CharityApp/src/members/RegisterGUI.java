@@ -13,7 +13,7 @@ import javax.swing.JOptionPane;
  *
  * 29/11/2026
  *
- * @reference Written with GenAI help: the logo and fonts, the constructor, the Add Member, Add Volunteer
+ * @reference Written with GenAI help: the logo, fonts and colours, the constructor, the Add Member, Add Volunteer
  *            and View Records button code (following the class examples EmpGUI.java and EmployeeApp.java)
  *            and the comments
  * @author Isabelly Berlezi, 25118935
@@ -29,6 +29,7 @@ public class RegisterGUI extends javax.swing.JFrame {
      */
     public RegisterGUI() {
         initComponents();
+        getContentPane().setBackground(new java.awt.Color(255, 250, 236)); // cream page; set here because the content pane covers the frame
         manager = MemberManager.getInstance(); // the one list the whole app shares (singleton)
     }
 
@@ -60,37 +61,50 @@ public class RegisterGUI extends javax.swing.JFrame {
         setTitle("Register Member");
 
         titleLBL.setFont(new java.awt.Font("SansSerif", 1, 24)); // NOI18N
+        titleLBL.setForeground(new java.awt.Color(214, 58, 49));
         titleLBL.setText("Add member");
 
         nameLBL.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
+        nameLBL.setForeground(new java.awt.Color(0, 74, 173));
         nameLBL.setText("NAME:");
 
         emailLBL.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
+        emailLBL.setForeground(new java.awt.Color(0, 74, 173));
         emailLBL.setText("EMAIL:");
 
         emailTF.addActionListener(this::emailTFActionPerformed);
 
         donationLBL.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
+        donationLBL.setForeground(new java.awt.Color(0, 74, 173));
         donationLBL.setText("DONATION:");
 
         skillsLBL.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
+        skillsLBL.setForeground(new java.awt.Color(0, 74, 173));
         skillsLBL.setText("SKILLS:");
 
         skillsTF.addActionListener(this::skillsTFActionPerformed);
 
+        addMemberBTN.setBackground(new java.awt.Color(255, 222, 89));
         addMemberBTN.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
+        addMemberBTN.setForeground(new java.awt.Color(0, 74, 173));
         addMemberBTN.setText("Add Member");
         addMemberBTN.addActionListener(this::addMemberBTNActionPerformed);
 
+        addVolunteerBTN.setBackground(new java.awt.Color(255, 222, 89));
         addVolunteerBTN.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
+        addVolunteerBTN.setForeground(new java.awt.Color(0, 74, 173));
         addVolunteerBTN.setText("Add Volunteer");
         addVolunteerBTN.addActionListener(this::addVolunteerBTNActionPerformed);
 
+        viewRecordsBTN.setBackground(new java.awt.Color(255, 196, 108));
         viewRecordsBTN.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
+        viewRecordsBTN.setForeground(new java.awt.Color(0, 74, 173));
         viewRecordsBTN.setText("🔍 VIEW RECORDS ");
         viewRecordsBTN.addActionListener(this::viewRecordsBTNActionPerformed);
 
+        backBTN.setBackground(new java.awt.Color(0, 74, 173));
         backBTN.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
+        backBTN.setForeground(new java.awt.Color(255, 250, 236));
         backBTN.setText("< Back");
         backBTN.addActionListener(this::backBTNActionPerformed);
 

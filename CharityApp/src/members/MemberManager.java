@@ -79,18 +79,32 @@ public final class MemberManager { // final, because a singleton class cannot be
         return false;
     }
 
-    // returns everyone's details, one person per line; people[i].details() runs the Member or the
-    // Volunteer version, depending on the object in the array (polymorphism)
+    // returns a short summary, then everyone's details with a blank line between people.
+    // people[i].details() runs the Member or the Volunteer version, depending on the object
+    // (polymorphism); instanceof counts each kind, and the total uses the Donor interface:
+    // only people who are Donors have a getDonation() to add up
     public String displayAll() {
         if (count == 0) {
             return "No members or volunteers yet";
         }
-        String txt = "";
+        int members = 0;
+        int volunteers = 0;
+        double total = 0;
+        String list = "";
         for (int i = 0; i < count; i++) {
-            txt += people[i].details();
-            txt += "\n";
+            if (people[i] instanceof Member) {
+                members++;
+            } else if (people[i] instanceof Volunteer) {
+                volunteers++;
+            }
+            if (people[i] instanceof Donor) {
+                total += ((Donor) people[i]).getDonation();
+            }
+            list += "\n" + people[i].details() + "\n";
         }
-        return txt;
+        return "People: " + count + " (members: " + members + ", volunteers: " + volunteers + ")\n"
+                + "Monthly donations: €" + String.format("%.2f", total) + "\n"
+                + list;
     }
 
     // writes the whole array to the file members.dat
