@@ -48,14 +48,14 @@
                               <EmptySpace max="-2" attributes="0"/>
                               <Component id="addVolunteerBTN" min="-2" max="-2" attributes="0"/>
                           </Group>
-                          <Group type="102" alignment="0" attributes="0">
-                              <Component id="logoLBL" min="-2" max="-2" attributes="0"/>
-                              <EmptySpace max="-2" attributes="0"/>
-                              <Component id="titleLBL" min="-2" max="-2" attributes="0"/>
-                          </Group>
                       </Group>
                       <EmptySpace min="-2" pref="26" max="-2" attributes="0"/>
                       <Component id="viewRecordsBTN" min="-2" pref="211" max="-2" attributes="0"/>
+                  </Group>
+                  <Group type="102" alignment="0" attributes="0">
+                      <Component id="logoLBL" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace max="-2" attributes="0"/>
+                      <Component id="titleLBL" min="-2" max="-2" attributes="0"/>
                   </Group>
               </Group>
               <EmptySpace min="-2" max="-2" attributes="0"/>
@@ -112,7 +112,7 @@
         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
           <Color blue="31" green="3a" red="d6" type="rgb"/>
         </Property>
-        <Property name="text" type="java.lang.String" value="Add member"/>
+        <Property name="text" type="java.lang.String" value="Add member or volunteer"/>
       </Properties>
     </Component>
     <Component class="javax.swing.JLabel" name="nameLBL">

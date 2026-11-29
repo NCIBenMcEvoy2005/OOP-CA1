@@ -68,7 +68,7 @@ public class RegisterGUI extends javax.swing.JFrame {
 
         titleLBL.setFont(new java.awt.Font("SansSerif", 1, 24)); // NOI18N
         titleLBL.setForeground(new java.awt.Color(214, 58, 49));
-        titleLBL.setText("Add member");
+        titleLBL.setText("Add member or volunteer");
 
         nameLBL.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
         nameLBL.setForeground(new java.awt.Color(0, 74, 173));
@@ -152,13 +152,13 @@ public class RegisterGUI extends javax.swing.JFrame {
                             .addGroup(layout.createSequentialGroup()
                                 .addComponent(addMemberBTN)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(addVolunteerBTN))
-                            .addGroup(layout.createSequentialGroup()
-                                .addComponent(logoLBL)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(titleLBL)))
+                                .addComponent(addVolunteerBTN)))
                         .addGap(26, 26, 26)
-                        .addComponent(viewRecordsBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 211, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(viewRecordsBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 211, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(logoLBL)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(titleLBL)))
                 .addContainerGap())
         );
         layout.setVerticalGroup(
