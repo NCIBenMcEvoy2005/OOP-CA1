@@ -90,6 +90,8 @@
           <Color blue="ad" green="4a" red="0" type="rgb"/>
         </Property>
         <Property name="text" type="java.lang.String" value="Members"/>
+        <Property name="contentAreaFilled" type="boolean" value="false"/>
+        <Property name="opaque" type="boolean" value="true"/>
       </Properties>
       <Events>
         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="membersBTNActionPerformed"/>
@@ -115,6 +117,8 @@
           <Color blue="ec" green="fa" red="ff" type="rgb"/>
         </Property>
         <Property name="text" type="java.lang.String" value="Exit"/>
+        <Property name="contentAreaFilled" type="boolean" value="false"/>
+        <Property name="opaque" type="boolean" value="true"/>
       </Properties>
       <Events>
         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="exitBTNActionPerformed"/>
@@ -132,6 +136,8 @@
           <Color blue="ad" green="4a" red="0" type="rgb"/>
         </Property>
         <Property name="text" type="java.lang.String" value="Information"/>
+        <Property name="contentAreaFilled" type="boolean" value="false"/>
+        <Property name="opaque" type="boolean" value="true"/>
       </Properties>
       <Events>
         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="informationBTNActionPerformed"/>
@@ -149,6 +155,8 @@
           <Color blue="ad" green="4a" red="0" type="rgb"/>
         </Property>
         <Property name="text" type="java.lang.String" value="Events"/>
+        <Property name="contentAreaFilled" type="boolean" value="false"/>
+        <Property name="opaque" type="boolean" value="true"/>
       </Properties>
       <Events>
         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="eventsBTNActionPerformed"/>

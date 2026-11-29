@@ -13,9 +13,9 @@ import javax.swing.JOptionPane;
  *
  * 29/11/2026
  *
- * @reference Written with GenAI help: the logo, fonts and colours, the constructor, the Add Member, Add Volunteer
- *            and View Records button code (following the class examples EmpGUI.java and EmployeeApp.java)
- *            and the comments
+ * @reference Written with GenAI help: the logo, fonts, colours and flat buttons, the constructor, the Add Member,
+ *            Add Volunteer and View Records button code (following the class examples EmpGUI.java and
+ *            EmployeeApp.java) and the comments
  * @author Isabelly Berlezi, 25118935
  *
  */
@@ -88,24 +88,32 @@ public class RegisterGUI extends javax.swing.JFrame {
         addMemberBTN.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
         addMemberBTN.setForeground(new java.awt.Color(0, 74, 173));
         addMemberBTN.setText("Add Member");
+        addMemberBTN.setContentAreaFilled(false);
+        addMemberBTN.setOpaque(true);
         addMemberBTN.addActionListener(this::addMemberBTNActionPerformed);
 
         addVolunteerBTN.setBackground(new java.awt.Color(255, 222, 89));
         addVolunteerBTN.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
         addVolunteerBTN.setForeground(new java.awt.Color(0, 74, 173));
         addVolunteerBTN.setText("Add Volunteer");
+        addVolunteerBTN.setContentAreaFilled(false);
+        addVolunteerBTN.setOpaque(true);
         addVolunteerBTN.addActionListener(this::addVolunteerBTNActionPerformed);
 
         viewRecordsBTN.setBackground(new java.awt.Color(255, 196, 108));
         viewRecordsBTN.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
         viewRecordsBTN.setForeground(new java.awt.Color(0, 74, 173));
         viewRecordsBTN.setText("🔍 VIEW RECORDS ");
+        viewRecordsBTN.setContentAreaFilled(false);
+        viewRecordsBTN.setOpaque(true);
         viewRecordsBTN.addActionListener(this::viewRecordsBTNActionPerformed);
 
         backBTN.setBackground(new java.awt.Color(0, 74, 173));
         backBTN.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
         backBTN.setForeground(new java.awt.Color(255, 250, 236));
         backBTN.setText("< Back");
+        backBTN.setContentAreaFilled(false);
+        backBTN.setOpaque(true);
         backBTN.addActionListener(this::backBTNActionPerformed);
 
         logoLBL.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/logo_small.png"))); // NOI18N

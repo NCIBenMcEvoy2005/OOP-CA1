@@ -13,9 +13,9 @@ import javax.swing.JOptionPane;
  *
  * 29/11/2026
  *
- * @reference Written with GenAI help: the logo, fonts, colours and list box style, the constructor, the Search,
- *            Delete, Display All, Save and Load button code (following the class examples EmpGUI.java and
- *            FileApp.java) and the comments
+ * @reference Written with GenAI help: the logo, fonts, colours, flat buttons and list box style, the constructor,
+ *            the Search, Delete, Display All, Save and Load button code (following the class examples EmpGUI.java
+ *            and FileApp.java) and the comments
  * @author Isabelly Berlezi, 25118935
  *
  */
@@ -73,36 +73,48 @@ public class SearchGUI extends javax.swing.JFrame {
         searchBTN.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
         searchBTN.setForeground(new java.awt.Color(0, 74, 173));
         searchBTN.setText("Search");
+        searchBTN.setContentAreaFilled(false);
+        searchBTN.setOpaque(true);
         searchBTN.addActionListener(this::searchBTNActionPerformed);
 
         deleteBTN.setBackground(new java.awt.Color(255, 222, 89));
         deleteBTN.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
         deleteBTN.setForeground(new java.awt.Color(0, 74, 173));
         deleteBTN.setText("Delete");
+        deleteBTN.setContentAreaFilled(false);
+        deleteBTN.setOpaque(true);
         deleteBTN.addActionListener(this::deleteBTNActionPerformed);
 
         displayAllBTN.setBackground(new java.awt.Color(255, 222, 89));
         displayAllBTN.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
         displayAllBTN.setForeground(new java.awt.Color(0, 74, 173));
         displayAllBTN.setText("Display All");
+        displayAllBTN.setContentAreaFilled(false);
+        displayAllBTN.setOpaque(true);
         displayAllBTN.addActionListener(this::displayAllBTNActionPerformed);
 
         backBTN.setBackground(new java.awt.Color(0, 74, 173));
         backBTN.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
         backBTN.setForeground(new java.awt.Color(255, 250, 236));
         backBTN.setText("< Back");
+        backBTN.setContentAreaFilled(false);
+        backBTN.setOpaque(true);
         backBTN.addActionListener(this::backBTNActionPerformed);
 
         saveBTN.setBackground(new java.awt.Color(255, 222, 89));
         saveBTN.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
         saveBTN.setForeground(new java.awt.Color(0, 74, 173));
         saveBTN.setText("Save");
+        saveBTN.setContentAreaFilled(false);
+        saveBTN.setOpaque(true);
         saveBTN.addActionListener(this::saveBTNActionPerformed);
 
         loadBTN.setBackground(new java.awt.Color(255, 222, 89));
         loadBTN.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
         loadBTN.setForeground(new java.awt.Color(0, 74, 173));
         loadBTN.setText("Load");
+        loadBTN.setContentAreaFilled(false);
+        loadBTN.setOpaque(true);
         loadBTN.addActionListener(this::loadBTNActionPerformed);
 
         displayTA.setColumns(20);

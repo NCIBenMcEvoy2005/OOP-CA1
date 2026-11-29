@@ -185,6 +185,8 @@
           <Color blue="ad" green="4a" red="0" type="rgb"/>
         </Property>
         <Property name="text" type="java.lang.String" value="Add Member"/>
+        <Property name="contentAreaFilled" type="boolean" value="false"/>
+        <Property name="opaque" type="boolean" value="true"/>
       </Properties>
       <Events>
         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="addMemberBTNActionPerformed"/>
@@ -202,6 +204,8 @@
           <Color blue="ad" green="4a" red="0" type="rgb"/>
         </Property>
         <Property name="text" type="java.lang.String" value="Add Volunteer"/>
+        <Property name="contentAreaFilled" type="boolean" value="false"/>
+        <Property name="opaque" type="boolean" value="true"/>
       </Properties>
       <Events>
         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="addVolunteerBTNActionPerformed"/>
@@ -219,6 +223,8 @@
           <Color blue="ad" green="4a" red="0" type="rgb"/>
         </Property>
         <Property name="text" type="java.lang.String" value="\ud83d\udd0d VIEW RECORDS " containsInvalidXMLChars="true"/>
+        <Property name="contentAreaFilled" type="boolean" value="false"/>
+        <Property name="opaque" type="boolean" value="true"/>
       </Properties>
       <Events>
         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="viewRecordsBTNActionPerformed"/>
@@ -236,6 +242,8 @@
           <Color blue="ec" green="fa" red="ff" type="rgb"/>
         </Property>
         <Property name="text" type="java.lang.String" value="&lt; Back"/>
+        <Property name="contentAreaFilled" type="boolean" value="false"/>
+        <Property name="opaque" type="boolean" value="true"/>
       </Properties>
       <Events>
         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="backBTNActionPerformed"/>
