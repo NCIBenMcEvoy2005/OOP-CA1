@@ -15,7 +15,7 @@ import java.io.Serializable;
  *
  */
 // Person is abstract because every supporter is either a Member or a Volunteer, never just a Person.
-// It implements Serializable so the whole array of people can be written to a file.
+// It implements Serializable so the whole list of people can be written to a file.
 public abstract class Person implements Serializable {
     // protected, so the child classes Member and Volunteer can use them
     protected String name;
