@@ -16,8 +16,8 @@ public class VolunteeringEvent extends Events{
     public VolunteeringEvent(){
     }
 
-    public VolunteeringEvent(boolean reoccuring, int eventLength, String catagory, String name, String date, String location, int attendiing) {
-        super(name, date, location, attendiing);
+    public VolunteeringEvent(boolean reoccuring, int eventLength, String catagory, String name, String date, String location, int attendiing, String eventType) {
+        super(name, date, location, attendiing, eventType);
         this.reoccuring = reoccuring;
         this.eventLength = eventLength;
         this.catagory = catagory;
@@ -49,7 +49,7 @@ public class VolunteeringEvent extends Events{
 
     @Override
     public String toString() {
-        return super.toString()+"Reoccuring: "+reoccuring+"/nEvent Length:"+eventLength+"\nEvent Catagory: "+catagory+"/n";
+        return super.toString()+"Reoccuring: "+reoccuring+"/nEvent Length:"+eventLength+"\nEvent Catagory: "+catagory+"\n";
     }
     
     

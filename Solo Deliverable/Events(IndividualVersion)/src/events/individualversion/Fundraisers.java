@@ -15,8 +15,8 @@ public class Fundraisers extends Events{
     public Fundraisers() {
     }
 
-    public Fundraisers(boolean online, String catagory, String name, String date, String location, int attendiing) {
-        super(name, date, location, attendiing);
+    public Fundraisers(boolean online, String catagory, String name, String date, String location, int attendiing, String eventType) {
+        super(name, date, location, attendiing, eventType);
         this.online = online;
         this.catagory = catagory;
     }
@@ -39,7 +39,7 @@ public class Fundraisers extends Events{
 
     @Override
     public String toString() {
-        return super.toString()+"Online Event: "+online+"\nEvent Catagory: "+catagory+"/n";
+        return super.toString()+"Online Event: "+online+"\nEvent Catagory: "+catagory+"\n";
     }
     
     

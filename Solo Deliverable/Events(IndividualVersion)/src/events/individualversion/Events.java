@@ -13,15 +13,17 @@ public class Events {
     protected String date;
     protected String location;
     protected int attending;
+    protected String eventType;
 
     public Events() {
     }
 
-    public Events(String name, String date, String location, int attendiing) {
+    public Events(String name, String date, String location, int attendiing, String eventType) {
         this.name = name;
         this.date = date;
         this.location = location;
         this.attending = attendiing;
+        this.eventType = eventType;
     }
 
     public void setName(String name) {
@@ -39,6 +41,10 @@ public class Events {
     public void setAttending(int attending) {
         this.attending = attending;
     }
+    
+    public void setEventType(String eventType){
+        this.eventType = eventType;
+    }
 
     public String getName() {
         return name;
@@ -55,10 +61,14 @@ public class Events {
     public int getAttending() {
         return attending;
     }
+    
+    public String getEventType() {
+        return eventType;
+    }
 
     @Override
     public String toString() {
-        return "Event Name: "+name+"\nEvent Date: "+date+"\nEvent Location: "+location+"\nAttendees: "+attending+"\n";
+        return "Event Name: "+name+"\nEvent Date: "+date+"\nEvent Location: "+location+"\nAttendees: "+attending+"\nEvent Type: "+eventType+"\n";
     }
     
     
