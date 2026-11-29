@@ -4,8 +4,6 @@
  */
 package charityapp;
 
-import events.EventsGUI;
-import information.InformationGUI;
 import members.RegisterGUI;
 
 /*
@@ -19,7 +17,7 @@ import members.RegisterGUI;
  *
  */
 public class MainGUI extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(MainGUI.class.getName());
 
     /**
@@ -39,8 +37,6 @@ public class MainGUI extends javax.swing.JFrame {
     private void initComponents() {
 
         titleLBL = new javax.swing.JLabel();
-        informationBTN = new javax.swing.JButton();
-        eventsBTN = new javax.swing.JButton();
         membersBTN = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -49,14 +45,6 @@ public class MainGUI extends javax.swing.JFrame {
         titleLBL.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         titleLBL.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         titleLBL.setText("Charity Management App");
-
-        informationBTN.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        informationBTN.setText("Information");
-        informationBTN.addActionListener(this::informationBTNActionPerformed);
-
-        eventsBTN.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        eventsBTN.setText("Events");
-        eventsBTN.addActionListener(this::eventsBTNActionPerformed);
 
         membersBTN.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         membersBTN.setText("Members");
@@ -69,8 +57,6 @@ public class MainGUI extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addGap(54, 54, 54)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(eventsBTN, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(informationBTN, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(membersBTN, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                         .addGap(47, 47, 47)
@@ -84,10 +70,6 @@ public class MainGUI extends javax.swing.JFrame {
                 .addGap(38, 38, 38)
                 .addComponent(titleLBL)
                 .addGap(32, 32, 32)
-                .addComponent(informationBTN, javax.swing.GroupLayout.DEFAULT_SIZE, 89, Short.MAX_VALUE)
-                .addGap(18, 18, 18)
-                .addComponent(eventsBTN, javax.swing.GroupLayout.DEFAULT_SIZE, 88, Short.MAX_VALUE)
-                .addGap(18, 18, 18)
                 .addComponent(membersBTN, javax.swing.GroupLayout.DEFAULT_SIZE, 89, Short.MAX_VALUE)
                 .addGap(36, 36, 36))
         );
@@ -100,16 +82,6 @@ public class MainGUI extends javax.swing.JFrame {
         registerGUI.setVisible(true);
     }//GEN-LAST:event_membersBTNActionPerformed
 
-    private void eventsBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_eventsBTNActionPerformed
-        EventsGUI eventsGUI = new EventsGUI();
-        eventsGUI.setVisible(true);
-    }//GEN-LAST:event_eventsBTNActionPerformed
-
-    private void informationBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_informationBTNActionPerformed
-        InformationGUI informationGUI = new InformationGUI();
-        informationGUI.setVisible(true);
-    }//GEN-LAST:event_informationBTNActionPerformed
-
     /**
      * @param args the command line arguments
      */
@@ -117,7 +89,7 @@ public class MainGUI extends javax.swing.JFrame {
         /* Set the Nimbus look and feel */
         //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
         /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
+         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html
          */
         try {
             for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
@@ -136,8 +108,6 @@ public class MainGUI extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton eventsBTN;
-    private javax.swing.JButton informationBTN;
     private javax.swing.JButton membersBTN;
     private javax.swing.JLabel titleLBL;
     // End of variables declaration//GEN-END:variables
