@@ -14,9 +14,9 @@ import javax.swing.JOptionPane;
  * 29/11/2026
  *
  * @reference Written with GenAI help: the logo, fonts, colours, flat buttons with hover and click feedback, the
- *            "members only" and "volunteers only" notes on the Donation and Skills labels, the constructor, the
- *            Add Member, Add Volunteer and View Records button code (following the class examples EmpGUI.java
- *            and EmployeeApp.java) and the comments
+ *            "Add member or volunteer" title, the "members only" and "volunteers only" notes on the Donation and
+ *            Skills labels, the constructor, the Add Member, Add Volunteer and View Records button code (following
+ *            the class examples EmpGUI.java and EmployeeApp.java) and the comments
  * @author Isabelly Berlezi, 25118935
  *
  */
