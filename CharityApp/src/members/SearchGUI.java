@@ -4,6 +4,8 @@
  */
 package members;
 
+import javax.swing.JOptionPane;
+
 /*
  * SearchGUI.java
  *
@@ -11,19 +13,29 @@ package members;
  *
  * 29/11/2026
  *
- * @reference Written with GenAI help: the logo and fonts
+ * @reference Written with GenAI help: the logo and fonts, the constructors, the Search, Delete, Display All,
+ *            Save and Load button code (following the class examples EmpGUI.java and FileApp.java)
+ *            and the comments
  * @author Isabelly Berlezi, 25118935
  *
  */
 public class SearchGUI extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(SearchGUI.class.getName());
+    private MemberManager manager; // the list this screen searches, deletes from, saves and loads
 
     /**
      * Creates new form SearchGUI
      */
     public SearchGUI() {
         initComponents();
+        manager = new MemberManager(); // a screen run on its own gets its own empty list
+    }
+
+    // used by the Register screen: this screen works on the same list
+    public SearchGUI(MemberManager manager) {
+        initComponents();
+        this.manager = manager;
     }
 
     /**
@@ -68,6 +80,7 @@ public class SearchGUI extends javax.swing.JFrame {
 
         displayAllBTN.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
         displayAllBTN.setText("Display All");
+        displayAllBTN.addActionListener(this::displayAllBTNActionPerformed);
 
         backBTN.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
         backBTN.setText("< Back");
@@ -79,6 +92,7 @@ public class SearchGUI extends javax.swing.JFrame {
 
         loadBTN.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
         loadBTN.setText("Load");
+        loadBTN.addActionListener(this::loadBTNActionPerformed);
 
         displayTA.setColumns(20);
         displayTA.setRows(5);
@@ -148,21 +162,54 @@ public class SearchGUI extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    // shows the details of the person with the typed name
     private void searchBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchBTNActionPerformed
-        // TODO add your handling code here:
+        String name = nameTF.getText();
+        if (name.equals("")) {
+            JOptionPane.showMessageDialog(null, "Please enter a name");
+        } else {
+            String result = manager.search(name);
+            if (result.equals("")) {
+                JOptionPane.showMessageDialog(null, "No member or volunteer called " + name);
+            } else {
+                displayTA.setText(result);
+            }
+        }
     }//GEN-LAST:event_searchBTNActionPerformed
 
+    // deletes the person with the typed name, then shows everyone who is left
     private void deleteBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_deleteBTNActionPerformed
-        // TODO add your handling code here:
+        String name = nameTF.getText();
+        if (name.equals("")) {
+            JOptionPane.showMessageDialog(null, "Please enter a name");
+        } else if (manager.delete(name)) {
+            JOptionPane.showMessageDialog(null, name + " was deleted");
+            displayTA.setText(manager.displayAll());
+        } else {
+            JOptionPane.showMessageDialog(null, "No member or volunteer called " + name);
+        }
     }//GEN-LAST:event_deleteBTNActionPerformed
 
+    // closes this screen only; the Register screen stays open
     private void backBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backBTNActionPerformed
         dispose();
     }//GEN-LAST:event_backBTNActionPerformed
 
+    // saves everyone in the list to the file
     private void saveBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_saveBTNActionPerformed
-        // TODO add your handling code here:
+        manager.saveToFile();
     }//GEN-LAST:event_saveBTNActionPerformed
+
+    // shows everyone in the list
+    private void displayAllBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_displayAllBTNActionPerformed
+        displayTA.setText(manager.displayAll());
+    }//GEN-LAST:event_displayAllBTNActionPerformed
+
+    // loads everyone from the file, then shows them
+    private void loadBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_loadBTNActionPerformed
+        manager.loadFromFile();
+        displayTA.setText(manager.displayAll());
+    }//GEN-LAST:event_loadBTNActionPerformed
 
     /**
      * @param args the command line arguments

@@ -4,6 +4,8 @@
  */
 package members;
 
+import javax.swing.JOptionPane;
+
 /*
  * RegisterGUI.java
  *
@@ -11,20 +13,29 @@ package members;
  *
  * 29/11/2026
  *
- * @reference Written with GenAI help: the logo and fonts, and the View Records button code
- *            (adapted from the class example EmployeeApp.java)
+ * @reference Written with GenAI help: the logo and fonts, the constructors, the Add Member, Add Volunteer
+ *            and View Records button code (following the class examples EmpGUI.java and EmployeeApp.java)
+ *            and the comments
  * @author Isabelly Berlezi, 25118935
  *
  */
 public class RegisterGUI extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(RegisterGUI.class.getName());
+    private MemberManager manager; // the list this screen adds people to
 
     /**
      * Creates new form RegisterGUI
      */
     public RegisterGUI() {
         initComponents();
+        manager = new MemberManager(); // a screen run on its own gets its own empty list
+    }
+
+    // used by the main page: this screen works on the main page's list
+    public RegisterGUI(MemberManager manager) {
+        initComponents();
+        this.manager = manager;
     }
 
     /**
@@ -75,6 +86,7 @@ public class RegisterGUI extends javax.swing.JFrame {
 
         addMemberBTN.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
         addMemberBTN.setText("Add Member");
+        addMemberBTN.addActionListener(this::addMemberBTNActionPerformed);
 
         addVolunteerBTN.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
         addVolunteerBTN.setText("Add Volunteer");
@@ -169,18 +181,64 @@ public class RegisterGUI extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_skillsTFActionPerformed
 
+    // reads the form, makes a Volunteer and adds it to the list
     private void addVolunteerBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addVolunteerBTNActionPerformed
-        // TODO add your handling code here:
+        String name = nameTF.getText();
+        if (name.equals("")) {
+            JOptionPane.showMessageDialog(null, "Please enter a name");
+        } else if (skillsTF.getText().equals("")) {
+            JOptionPane.showMessageDialog(null, "Please enter the volunteer's skills");
+        } else {
+            Volunteer tempV = new Volunteer(name, emailTF.getText(), skillsTF.getText());
+            if (manager.addPerson(tempV)) {
+                JOptionPane.showMessageDialog(null, "Volunteer added");
+                clearFields();
+            } else {
+                JOptionPane.showMessageDialog(null, "The list is full");
+            }
+        }
     }//GEN-LAST:event_addVolunteerBTNActionPerformed
 
+    // closes this screen only; the main page stays open
     private void backBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backBTNActionPerformed
         dispose();
     }//GEN-LAST:event_backBTNActionPerformed
 
+    // opens the Members List screen on the same list
     private void viewRecordsBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_viewRecordsBTNActionPerformed
-        SearchGUI searchGUI = new SearchGUI();
+        SearchGUI searchGUI = new SearchGUI(manager);
         searchGUI.setVisible(true);
     }//GEN-LAST:event_viewRecordsBTNActionPerformed
+
+    // reads the form, makes a Member and adds it to the list; letters in Donation are caught
+    // by the try/catch, so they show a message instead of crashing the app
+    private void addMemberBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addMemberBTNActionPerformed
+        String name = nameTF.getText();
+        if (name.equals("")) {
+            JOptionPane.showMessageDialog(null, "Please enter a name");
+        } else {
+            try {
+                double donation = Double.parseDouble(donationTF.getText());
+                Member tempM = new Member(name, emailTF.getText(), donation);
+                if (manager.addPerson(tempM)) {
+                    JOptionPane.showMessageDialog(null, "Member added");
+                    clearFields();
+                } else {
+                    JOptionPane.showMessageDialog(null, "The list is full");
+                }
+            } catch (NumberFormatException e) {
+                JOptionPane.showMessageDialog(null, "Please enter the donation as a number, for example 10.50");
+            }
+        }
+    }//GEN-LAST:event_addMemberBTNActionPerformed
+
+    // empties the four text fields after someone is added
+    private void clearFields() {
+        nameTF.setText("");
+        emailTF.setText("");
+        donationTF.setText("");
+        skillsTF.setText("");
+    }
 
     /**
      * @param args the command line arguments

@@ -4,6 +4,7 @@
  */
 package charityapp;
 
+import members.MemberManager;
 import members.RegisterGUI;
 
 /*
@@ -13,20 +14,24 @@ import members.RegisterGUI;
  *
  * 29/11/2026
  *
- * @reference Written with GenAI help: the logo, fonts and Exit button (as in the class example
- *            PetitionGUI.java), and the Members button code (adapted from the class example EmployeeApp.java)
+ * @reference Written with GenAI help: the logo, fonts, Exit button (as in the class example
+ *            PetitionGUI.java), the shared MemberManager, the Members button code (adapted from
+ *            the class example EmployeeApp.java) and the comments
  * @author Isabelly Berlezi, 25118935
  *
  */
 public class MainGUI extends javax.swing.JFrame {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(MainGUI.class.getName());
+    // the one list of members and volunteers; the main page keeps it, so records stay while the app is open
+    private MemberManager manager;
 
     /**
      * Creates new form MainGUI
      */
     public MainGUI() {
         initComponents();
+        manager = new MemberManager();
     }
 
     /**
@@ -96,11 +101,13 @@ public class MainGUI extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    // opens the Register screen and gives it the main page's list
     private void membersBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_membersBTNActionPerformed
-        RegisterGUI registerGUI = new RegisterGUI();
+        RegisterGUI registerGUI = new RegisterGUI(manager);
         registerGUI.setVisible(true);
     }//GEN-LAST:event_membersBTNActionPerformed
 
+    // closes the whole app
     private void exitBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_exitBTNActionPerformed
         System.exit(0);
     }//GEN-LAST:event_exitBTNActionPerformed
