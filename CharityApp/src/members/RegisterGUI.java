@@ -252,7 +252,7 @@ public class RegisterGUI extends javax.swing.JFrame {
                 } else {
                     JOptionPane.showMessageDialog(null, "The list is full");
                 }
-            } catch (NumberFormatException e) {
+            } catch (Exception e) {
                 JOptionPane.showMessageDialog(null, "Please enter the donation as a number, for example 10.50");
             }
         }
