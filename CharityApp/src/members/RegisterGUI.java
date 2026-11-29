@@ -7,10 +7,12 @@ package members;
 /*
  * RegisterGUI.java
  *
- * Rev 1
+ * Rev 2
  *
- * 08/11/2026
+ * 29/11/2026
  *
+ * @reference Written with GenAI help: the logo and fonts, and the View Records button code
+ *            (adapted from the class example EmployeeApp.java)
  * @author Isabelly Berlezi, 25118935
  *
  */
@@ -47,43 +49,46 @@ public class RegisterGUI extends javax.swing.JFrame {
         addVolunteerBTN = new javax.swing.JButton();
         viewRecordsBTN = new javax.swing.JButton();
         backBTN = new javax.swing.JButton();
+        logoLBL = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Register Member");
 
-        titleLBL.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        titleLBL.setFont(new java.awt.Font("SansSerif", 1, 24)); // NOI18N
         titleLBL.setText("Add member");
 
-        nameLBL.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        nameLBL.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
         nameLBL.setText("NAME:");
 
-        emailLBL.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        emailLBL.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
         emailLBL.setText("EMAIL:");
 
         emailTF.addActionListener(this::emailTFActionPerformed);
 
-        donationLBL.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        donationLBL.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
         donationLBL.setText("DONATION:");
 
-        skillsLBL.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        skillsLBL.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
         skillsLBL.setText("SKILLS:");
 
         skillsTF.addActionListener(this::skillsTFActionPerformed);
 
-        addMemberBTN.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        addMemberBTN.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
         addMemberBTN.setText("Add Member");
 
-        addVolunteerBTN.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        addVolunteerBTN.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
         addVolunteerBTN.setText("Add Volunteer");
         addVolunteerBTN.addActionListener(this::addVolunteerBTNActionPerformed);
 
-        viewRecordsBTN.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        viewRecordsBTN.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
         viewRecordsBTN.setText("🔍 VIEW RECORDS ");
         viewRecordsBTN.addActionListener(this::viewRecordsBTNActionPerformed);
 
-        backBTN.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        backBTN.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
         backBTN.setText("< Back");
         backBTN.addActionListener(this::backBTNActionPerformed);
+
+        logoLBL.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/logo_small.png"))); // NOI18N
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -110,7 +115,10 @@ public class RegisterGUI extends javax.swing.JFrame {
                                 .addComponent(addMemberBTN)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                 .addComponent(addVolunteerBTN))
-                            .addComponent(titleLBL))
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(logoLBL)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(titleLBL)))
                         .addGap(26, 26, 26)
                         .addComponent(viewRecordsBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 211, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap())
@@ -119,7 +127,9 @@ public class RegisterGUI extends javax.swing.JFrame {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGap(15, 15, 15)
-                .addComponent(titleLBL)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
+                    .addComponent(logoLBL)
+                    .addComponent(titleLBL))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(nameLBL)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -205,6 +215,7 @@ public class RegisterGUI extends javax.swing.JFrame {
     private javax.swing.JTextField donationTF;
     private javax.swing.JLabel emailLBL;
     private javax.swing.JTextField emailTF;
+    private javax.swing.JLabel logoLBL;
     private javax.swing.JLabel nameLBL;
     private javax.swing.JTextField nameTF;
     private javax.swing.JLabel skillsLBL;

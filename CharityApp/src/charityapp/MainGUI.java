@@ -9,10 +9,12 @@ import members.RegisterGUI;
 /*
  * MainGUI.java
  *
- * Rev 1
+ * Rev 2
  *
- * 10/11/2026
+ * 29/11/2026
  *
+ * @reference Written with GenAI help: the logo, fonts and Exit button (as in the class example
+ *            PetitionGUI.java), and the Members button code (adapted from the class example EmployeeApp.java)
  * @author Isabelly Berlezi, 25118935
  *
  */
@@ -38,17 +40,26 @@ public class MainGUI extends javax.swing.JFrame {
 
         titleLBL = new javax.swing.JLabel();
         membersBTN = new javax.swing.JButton();
+        logoLBL = new javax.swing.JLabel();
+        exitBTN = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Charity Management App");
 
-        titleLBL.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        titleLBL.setFont(new java.awt.Font("SansSerif", 1, 24)); // NOI18N
         titleLBL.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         titleLBL.setText("Charity Management App");
 
-        membersBTN.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        membersBTN.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
         membersBTN.setText("Members");
         membersBTN.addActionListener(this::membersBTNActionPerformed);
+
+        logoLBL.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        logoLBL.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/logo.png"))); // NOI18N
+
+        exitBTN.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
+        exitBTN.setText("Exit");
+        exitBTN.addActionListener(this::exitBTNActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -59,19 +70,27 @@ public class MainGUI extends javax.swing.JFrame {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(membersBTN, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addGap(47, 47, 47)
+                        .addGap(41, 41, 41)
                         .addComponent(titleLBL, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addGap(35, 35, 35)))
+                        .addGap(41, 41, 41))
+                    .addComponent(logoLBL, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addGap(0, 0, Short.MAX_VALUE)
+                        .addComponent(exitBTN)))
                 .addGap(50, 50, 50))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(38, 38, 38)
+                .addGap(24, 24, 24)
+                .addComponent(logoLBL)
+                .addGap(12, 12, 12)
                 .addComponent(titleLBL)
                 .addGap(32, 32, 32)
                 .addComponent(membersBTN, javax.swing.GroupLayout.DEFAULT_SIZE, 89, Short.MAX_VALUE)
-                .addGap(36, 36, 36))
+                .addGap(18, 18, 18)
+                .addComponent(exitBTN)
+                .addGap(24, 24, 24))
         );
 
         pack();
@@ -81,6 +100,10 @@ public class MainGUI extends javax.swing.JFrame {
         RegisterGUI registerGUI = new RegisterGUI();
         registerGUI.setVisible(true);
     }//GEN-LAST:event_membersBTNActionPerformed
+
+    private void exitBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_exitBTNActionPerformed
+        System.exit(0);
+    }//GEN-LAST:event_exitBTNActionPerformed
 
     /**
      * @param args the command line arguments
@@ -108,6 +131,8 @@ public class MainGUI extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton exitBTN;
+    private javax.swing.JLabel logoLBL;
     private javax.swing.JButton membersBTN;
     private javax.swing.JLabel titleLBL;
     // End of variables declaration//GEN-END:variables
