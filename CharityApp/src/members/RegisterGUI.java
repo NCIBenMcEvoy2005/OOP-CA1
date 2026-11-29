@@ -14,9 +14,10 @@ import javax.swing.JOptionPane;
  * 29/11/2026
  *
  * @reference Written with GenAI help: the logo, fonts, colours, flat buttons with hover and click feedback, the
- *            "Add member or volunteer" title, the "members only" and "volunteers only" notes on the Donation and
- *            Skills labels, the constructor, the Add Member, Add Volunteer and View Records button code (following
- *            the class examples EmpGUI.java and EmployeeApp.java) and the comments
+ *            "Add member or volunteer" heading and "Register Member or Volunteer" window title, the "members only"
+ *            and "volunteers only" notes on the Donation and Skills labels, the constructor, the Add Member, Add
+ *            Volunteer and View Records button code (following the class examples EmpGUI.java and EmployeeApp.java)
+ *            and the comments
  * @author Isabelly Berlezi, 25118935
  *
  */
@@ -64,7 +65,7 @@ public class RegisterGUI extends javax.swing.JFrame {
         logoLBL = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
-        setTitle("Register Member");
+        setTitle("Register Member or Volunteer");
 
         titleLBL.setFont(new java.awt.Font("SansSerif", 1, 24)); // NOI18N
         titleLBL.setForeground(new java.awt.Color(214, 58, 49));
