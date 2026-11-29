@@ -4,12 +4,12 @@
  */
 package information;
 
-import java.util.ArrayList;
+// originally wanted to use arraylist. import java.util.ArrayList;
 import javax.swing.JOptionPane;
 
 /**
  *
- * @author annam
+ * @author Anna Baluyot
  */
 public class InformationGUI extends javax.swing.JFrame {
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(InformationGUI.class.getName());
@@ -34,11 +34,14 @@ public class InformationGUI extends javax.swing.JFrame {
         programmes = new Programme[10];
         count = 0;
         //thr programmes i have are education and food. this is where i will input the texts
-        programmes[count++] =(new EducationSupport(
-        ));
-        programmes[count++] =(new FoodSupport(
-                
-        ));
+        //the details i got are all from google. Some of the values are made up like the schoolsSupoorted, areasSupported, weekly meals, etc.
+        programmes[count++] =new EducationSupport(
+                25,"Mount Carmel Secondary school, Stratford College." , "Maths, English, Irish, Engineering, Chemistry.",/*progId*/ 3412, "Solas Chairty", "We are based in Dublin incorporates a mixture of targeted interventions and community-wide activities, with a focus on children and young people at risk of being marginalised by society, specifically through the education, employment and justice systems.", 2012,"info@solascharity.ie", "043 334 1200" 
+        );
+        
+        programmes[count++] =new FoodSupport(
+                6, 1009, "Longford Hub, Ballymahon Center.", 1240 /*prog id*/,"Midlands Community Table","Weekly meals and food parcels for local families.", 2014, "hello@midlandscommunitytable.org", "043 334 0192."
+        );
     }
     
     private void displayProgramme(Programme p){
@@ -297,7 +300,7 @@ public class InformationGUI extends javax.swing.JFrame {
         // TODO add your handling code here:
         for (Programme p : programmes) {
             if (p instanceof FoodSupport) {
-                orgDetailsTA.setText("Charity: " +p.charityName+ "\nMission: " +p.description+ "\nFounded: " +p.founded+ "\nEmail: " +p.email+ "\nPhone: " +p.phone
+                orgDetailsTA.setText("Charity: " +p.charityName+ "\nOur Mission: " +p.description+ "\nFounded: " +p.founded+ "\nEmail: " +p.email+ "\nPhone No: " +p.phone
                 );
                 progDetailsTA.setText("Programme ID: " +p.programmeID+ "\n \n"+((FoodSupport)p).getFoodDetails());
                 pdetailsLbl.setVisible(true);
@@ -310,6 +313,17 @@ public class InformationGUI extends javax.swing.JFrame {
 
     private void educationBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_educationBtnActionPerformed
         // TODO add your handling code here:
+        for (Programme p : programmes) {
+            if (p != null && p instanceof EducationSupport) {
+                orgDetailsTA.setText("Charity: " +p.charityName+ "\nOur Mission: " +p.description+ "\nFounded: " +p.founded+ "\nEmail: " +p.email+ "\nPhone No: " +p.phone
+                );
+                progDetailsTA.setText("Programme ID: " +p.programmeID+ "\n \n"+ ((EducationSupport) p).getEducationDetails());
+                pdetailsLbl.setVisible(true);
+                orgDetailsTA.setVisible(true);
+                progDetailsTA.setVisible(true);
+                return;
+            }
+        }
     }//GEN-LAST:event_educationBtnActionPerformed
 
     private void exitBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_exitBtnActionPerformed
@@ -324,6 +338,8 @@ public class InformationGUI extends javax.swing.JFrame {
 
     private void searchBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchBtnActionPerformed
         // TODO add your handling code here:
+        
+        //being able to search a programme by id + charity/org name
         String searchTerm;
         if (count == 0) {
         pdetailsLbl.setVisible(true);
@@ -335,16 +351,22 @@ public class InformationGUI extends javax.swing.JFrame {
             orgDetailsTA.setText("");
             boolean found = false;
 
+        String term = searchTerm.trim();
+        orgDetailsTA.setText("");
+
         for (int i = 0; i < count; i++) {
-            if (programmes[i] !=null && String.valueOf(programmes[i].programmeID).equalsIgnoreCase(searchTerm.trim())){
-                pdetailsLbl.setVisible(true);
-                orgDetailsTA.setVisible(true);
-                orgDetailsTA.append(programmes[i].getProgrammeDetails() + "\n \n");
+            Programme p = programmes[i];
+            if (p != null && (String.valueOf(p.programmeID).equalsIgnoreCase(term)
+                    || (p.charityName != null && p.charityName.equalsIgnoreCase(term)))) {
+                orgDetailsTA.append(p.getProgrammeDetails() + "\n \n");
                 found = true;
             }
         }
-        if (!found) {
-            JOptionPane.showMessageDialog(null, "No programme found with ID: " + searchTerm.trim());
+        if (found) {
+            pdetailsLbl.setVisible(true);
+            orgDetailsTA.setVisible(true);
+        } else {
+            JOptionPane.showMessageDialog(null, "Sorry. COuld not find a match for: " + term);
         }
         }
     }
