@@ -216,12 +216,9 @@ public class RegisterGUI extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(null, "Please enter the volunteer's skills");
         } else {
             Volunteer tempV = new Volunteer(name, emailTF.getText(), skillsTF.getText());
-            if (manager.addPerson(tempV)) {
-                JOptionPane.showMessageDialog(null, "Volunteer added");
-                clearFields();
-            } else {
-                JOptionPane.showMessageDialog(null, "The list is full");
-            }
+            manager.addPerson(tempV);
+            JOptionPane.showMessageDialog(null, "Volunteer added");
+            clearFields();
         }
     }//GEN-LAST:event_addVolunteerBTNActionPerformed
 
@@ -246,12 +243,9 @@ public class RegisterGUI extends javax.swing.JFrame {
             try {
                 double donation = Double.parseDouble(donationTF.getText());
                 Member tempM = new Member(name, emailTF.getText(), donation);
-                if (manager.addPerson(tempM)) {
-                    JOptionPane.showMessageDialog(null, "Member added");
-                    clearFields();
-                } else {
-                    JOptionPane.showMessageDialog(null, "The list is full");
-                }
+                manager.addPerson(tempM);
+                JOptionPane.showMessageDialog(null, "Member added");
+                clearFields();
             } catch (Exception e) {
                 JOptionPane.showMessageDialog(null, "Please enter the donation as a number, for example 10.50");
             }
