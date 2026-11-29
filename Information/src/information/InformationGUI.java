@@ -4,26 +4,53 @@
  */
 package information;
 
+import java.util.ArrayList;
+import javax.swing.JOptionPane;
+
 /**
  *
  * @author annam
  */
 public class InformationGUI extends javax.swing.JFrame {
-    
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(InformationGUI.class.getName());
+    //my array
     Programme[] programmes;
     int count;
+    
     /**
      * Creates new form InformationGUI
      */
     public InformationGUI() {
         initComponents();
         pdetailsLbl.setVisible(false);
+        //setting visibility
         orgDetailsTA.setVisible(false);
         progDetailsTA.setVisible(false);
+        //ensuring the text areas wont be editable
+        orgDetailsTA.setEditable(false);
+        progDetailsTA.setEditable(false);
         
-        programmes = new Programme[2];
+        //array
+        programmes = new Programme[10];
+        count = 0;
+        //thr programmes i have are education and food. this is where i will input the texts
+        programmes[count++] =(new EducationSupport(
+        ));
+        programmes[count++] =(new FoodSupport(
+                
+        ));
     }
+    
+    private void displayProgramme(Programme p){
+        if (p==null){
+            return;
+        }
+        orgDetailsTA.setText(
+        "Charity: " + p.charityName+ "\nMission: " +p.description+ "\nFounded: " + p.founded+ "\nEmail: " + p.email+ "\nPhone: " + p.phone
+        );
+        
+    }
+    
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -117,6 +144,7 @@ public class InformationGUI extends javax.swing.JFrame {
 
         progSearchTF.setBackground(new java.awt.Color(255, 250, 236));
         progSearchTF.setFont(new java.awt.Font("Segoe UI Historic", 0, 12)); // NOI18N
+        progSearchTF.addActionListener(this::progSearchTFActionPerformed);
 
         searchBtn.setBackground(new java.awt.Color(0, 74, 173));
         searchBtn.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
@@ -267,6 +295,17 @@ public class InformationGUI extends javax.swing.JFrame {
 
     private void foodBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_foodBtnActionPerformed
         // TODO add your handling code here:
+        for (Programme p : programmes) {
+            if (p instanceof FoodSupport) {
+                orgDetailsTA.setText("Charity: " +p.charityName+ "\nMission: " +p.description+ "\nFounded: " +p.founded+ "\nEmail: " +p.email+ "\nPhone: " +p.phone
+                );
+                progDetailsTA.setText("Programme ID: " +p.programmeID+ "\n \n"+((FoodSupport)p).getFoodDetails());
+                pdetailsLbl.setVisible(true);
+                orgDetailsTA.setVisible(true);
+                progDetailsTA.setVisible(true);
+                return;
+            }
+        }
     }//GEN-LAST:event_foodBtnActionPerformed
 
     private void educationBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_educationBtnActionPerformed
@@ -280,18 +319,44 @@ public class InformationGUI extends javax.swing.JFrame {
 
     private void okayBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_okayBtnActionPerformed
         // TODO add your handling code here:
-        if (educationBtn.isSelected()){
-            EducationSupport edSupport = new EducationSupport();
-        }
+    
     }//GEN-LAST:event_okayBtnActionPerformed
 
     private void searchBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchBtnActionPerformed
         // TODO add your handling code here:
+        String searchTerm;
+        if (count == 0) {
+        pdetailsLbl.setVisible(true);
+        orgDetailsTA.setVisible(true);
+        orgDetailsTA.setText("No programmes to search");
+        }else {
+            searchTerm = JOptionPane.showInputDialog(null, "If applicable, enter a programme ID to search");
+        if (searchTerm != null && !searchTerm.trim().isEmpty()){
+            orgDetailsTA.setText("");
+            boolean found = false;
+
+        for (int i = 0; i < count; i++) {
+            if (programmes[i] !=null && String.valueOf(programmes[i].programmeID).equalsIgnoreCase(searchTerm.trim())){
+                pdetailsLbl.setVisible(true);
+                orgDetailsTA.setVisible(true);
+                orgDetailsTA.append(programmes[i].getProgrammeDetails() + "\n \n");
+                found = true;
+            }
+        }
+        if (!found) {
+            JOptionPane.showMessageDialog(null, "No programme found with ID: " + searchTerm.trim());
+        }
+        }
+    }
     }//GEN-LAST:event_searchBtnActionPerformed
 
     private void nextBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_nextBtnActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_nextBtnActionPerformed
+
+    private void progSearchTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_progSearchTFActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_progSearchTFActionPerformed
 
     /**
      * @param args the command line arguments
