@@ -4,7 +4,8 @@
  */
 package charityapp;
 
-import members.MemberManager;
+import events.EventsGUI;
+import information.InformationGUI;
 import members.RegisterGUI;
 
 /*
@@ -15,23 +16,20 @@ import members.RegisterGUI;
  * 29/11/2026
  *
  * @reference Written with GenAI help: the logo, fonts, Exit button (as in the class example
- *            PetitionGUI.java), the shared MemberManager, the Members button code (adapted from
- *            the class example EmployeeApp.java) and the comments
+ *            PetitionGUI.java), the Members and Events button code (adapted from the class example
+ *            EmployeeApp.java) and the comments
  * @author Isabelly Berlezi, 25118935
  *
  */
 public class MainGUI extends javax.swing.JFrame {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(MainGUI.class.getName());
-    // the one list of members and volunteers; the main page keeps it, so records stay while the app is open
-    private MemberManager manager;
 
     /**
      * Creates new form MainGUI
      */
     public MainGUI() {
         initComponents();
-        manager = new MemberManager();
     }
 
     /**
@@ -47,6 +45,8 @@ public class MainGUI extends javax.swing.JFrame {
         membersBTN = new javax.swing.JButton();
         logoLBL = new javax.swing.JLabel();
         exitBTN = new javax.swing.JButton();
+        informationBTN = new javax.swing.JButton();
+        eventsBTN = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Charity Management App");
@@ -66,6 +66,14 @@ public class MainGUI extends javax.swing.JFrame {
         exitBTN.setText("Exit");
         exitBTN.addActionListener(this::exitBTNActionPerformed);
 
+        informationBTN.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
+        informationBTN.setText("Information");
+        informationBTN.addActionListener(this::informationBTNActionPerformed);
+
+        eventsBTN.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
+        eventsBTN.setText("Events");
+        eventsBTN.addActionListener(this::eventsBTNActionPerformed);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -81,7 +89,9 @@ public class MainGUI extends javax.swing.JFrame {
                     .addComponent(logoLBL, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                         .addGap(0, 0, Short.MAX_VALUE)
-                        .addComponent(exitBTN)))
+                        .addComponent(exitBTN))
+                    .addComponent(informationBTN, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(eventsBTN, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addGap(50, 50, 50))
         );
         layout.setVerticalGroup(
@@ -91,8 +101,12 @@ public class MainGUI extends javax.swing.JFrame {
                 .addComponent(logoLBL)
                 .addGap(12, 12, 12)
                 .addComponent(titleLBL)
-                .addGap(32, 32, 32)
-                .addComponent(membersBTN, javax.swing.GroupLayout.DEFAULT_SIZE, 89, Short.MAX_VALUE)
+                .addGap(24, 24, 24)
+                .addComponent(informationBTN, javax.swing.GroupLayout.DEFAULT_SIZE, 60, Short.MAX_VALUE)
+                .addGap(12, 12, 12)
+                .addComponent(eventsBTN, javax.swing.GroupLayout.DEFAULT_SIZE, 60, Short.MAX_VALUE)
+                .addGap(12, 12, 12)
+                .addComponent(membersBTN, javax.swing.GroupLayout.DEFAULT_SIZE, 60, Short.MAX_VALUE)
                 .addGap(18, 18, 18)
                 .addComponent(exitBTN)
                 .addGap(24, 24, 24))
@@ -101,9 +115,9 @@ public class MainGUI extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    // opens the Register screen and gives it the main page's list
+    // opens the Register screen (my members section)
     private void membersBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_membersBTNActionPerformed
-        RegisterGUI registerGUI = new RegisterGUI(manager);
+        RegisterGUI registerGUI = new RegisterGUI();
         registerGUI.setVisible(true);
     }//GEN-LAST:event_membersBTNActionPerformed
 
@@ -111,6 +125,18 @@ public class MainGUI extends javax.swing.JFrame {
     private void exitBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_exitBTNActionPerformed
         System.exit(0);
     }//GEN-LAST:event_exitBTNActionPerformed
+
+    // opens Anna's Information section
+    private void informationBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_informationBTNActionPerformed
+        InformationGUI informationGUI = new InformationGUI();
+        informationGUI.setVisible(true);
+    }//GEN-LAST:event_informationBTNActionPerformed
+
+    // opens Ben's Events section
+    private void eventsBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_eventsBTNActionPerformed
+        EventsGUI eventsGUI = new EventsGUI();
+        eventsGUI.setVisible(true);
+    }//GEN-LAST:event_eventsBTNActionPerformed
 
     /**
      * @param args the command line arguments
@@ -138,7 +164,9 @@ public class MainGUI extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton eventsBTN;
     private javax.swing.JButton exitBTN;
+    private javax.swing.JButton informationBTN;
     private javax.swing.JLabel logoLBL;
     private javax.swing.JButton membersBTN;
     private javax.swing.JLabel titleLBL;

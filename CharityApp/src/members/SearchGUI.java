@@ -13,7 +13,7 @@ import javax.swing.JOptionPane;
  *
  * 29/11/2026
  *
- * @reference Written with GenAI help: the logo and fonts, the constructors, the Search, Delete, Display All,
+ * @reference Written with GenAI help: the logo and fonts, the constructor, the Search, Delete, Display All,
  *            Save and Load button code (following the class examples EmpGUI.java and FileApp.java)
  *            and the comments
  * @author Isabelly Berlezi, 25118935
@@ -22,20 +22,14 @@ import javax.swing.JOptionPane;
 public class SearchGUI extends javax.swing.JFrame {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(SearchGUI.class.getName());
-    private MemberManager manager; // the list this screen searches, deletes from, saves and loads
+    private MemberManager manager; // the shared list this screen searches, deletes from, saves and loads
 
     /**
      * Creates new form SearchGUI
      */
     public SearchGUI() {
         initComponents();
-        manager = new MemberManager(); // a screen run on its own gets its own empty list
-    }
-
-    // used by the Register screen: this screen works on the same list
-    public SearchGUI(MemberManager manager) {
-        initComponents();
-        this.manager = manager;
+        manager = MemberManager.getInstance(); // the one list the whole app shares (singleton)
     }
 
     /**

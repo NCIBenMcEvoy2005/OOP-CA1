@@ -13,7 +13,7 @@ import javax.swing.JOptionPane;
  *
  * 29/11/2026
  *
- * @reference Written with GenAI help: the logo and fonts, the constructors, the Add Member, Add Volunteer
+ * @reference Written with GenAI help: the logo and fonts, the constructor, the Add Member, Add Volunteer
  *            and View Records button code (following the class examples EmpGUI.java and EmployeeApp.java)
  *            and the comments
  * @author Isabelly Berlezi, 25118935
@@ -22,20 +22,14 @@ import javax.swing.JOptionPane;
 public class RegisterGUI extends javax.swing.JFrame {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(RegisterGUI.class.getName());
-    private MemberManager manager; // the list this screen adds people to
+    private MemberManager manager; // the shared list this screen adds people to
 
     /**
      * Creates new form RegisterGUI
      */
     public RegisterGUI() {
         initComponents();
-        manager = new MemberManager(); // a screen run on its own gets its own empty list
-    }
-
-    // used by the main page: this screen works on the main page's list
-    public RegisterGUI(MemberManager manager) {
-        initComponents();
-        this.manager = manager;
+        manager = MemberManager.getInstance(); // the one list the whole app shares (singleton)
     }
 
     /**
@@ -204,9 +198,9 @@ public class RegisterGUI extends javax.swing.JFrame {
         dispose();
     }//GEN-LAST:event_backBTNActionPerformed
 
-    // opens the Members List screen on the same list
+    // opens the Members List screen
     private void viewRecordsBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_viewRecordsBTNActionPerformed
-        SearchGUI searchGUI = new SearchGUI(manager);
+        SearchGUI searchGUI = new SearchGUI();
         searchGUI.setVisible(true);
     }//GEN-LAST:event_viewRecordsBTNActionPerformed
 

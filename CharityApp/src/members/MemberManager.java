@@ -17,20 +17,30 @@ import javax.swing.JOptionPane;
  * 29/11/2026
  *
  * @reference Written with GenAI help, following the class examples EmployeeUI.java and EmpGUI.java
- *            (EmployeeArrayObj), FileApp.java (WritingToFileObj) and PetitionGUI.java (PetitionApp)
+ *            (EmployeeArrayObj), FileApp.java (WritingToFileObj), PetitionGUI.java (PetitionApp)
+ *            and WordList.java (SingletonDemo, 17 Nov class)
  * @author Isabelly Berlezi, 25118935
  *
  */
 // Keeps every member and volunteer in one array of objects and does add, search, delete,
-// display, save and load on it.
-public class MemberManager {
+// display, save and load on it. It is a singleton: the app has exactly one MemberManager,
+// so every screen (even a second main page opened from Events) sees the same list.
+public final class MemberManager { // final, because a singleton class cannot be inherited from
     private Person[] people; // the array of objects: it can hold Members and Volunteers, because both are Persons
     private int count;       // how many people are in the array, and the next free index
 
-    // creates the empty array, with room for 100 people
-    public MemberManager() {
+    // private, so no other class can make a second list; it creates the empty array, with room for 100 people
+    private MemberManager() {
         people = new Person[100];
         count = 0;
+    }
+
+    // the one MemberManager, made inside the class itself; static, so it belongs to the class and every class shares it
+    private static MemberManager INSTANCE = new MemberManager();
+
+    // returns the one shared list; static, so it is called on the class: MemberManager.getInstance()
+    public static MemberManager getInstance() {
+        return INSTANCE;
     }
 
     // adds a person at the next free index; returns false when the array is full
