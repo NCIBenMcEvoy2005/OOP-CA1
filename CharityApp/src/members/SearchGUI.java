@@ -13,9 +13,9 @@ import javax.swing.JOptionPane;
  *
  * 29/11/2026
  *
- * @reference Written with GenAI help: the logo, fonts, colours, flat buttons and list box style, the constructor,
- *            the Search, Delete, Display All, Save and Load button code (following the class examples EmpGUI.java
- *            and FileApp.java) and the comments
+ * @reference Written with GenAI help: the logo, fonts, colours, flat buttons with hover and click feedback, the
+ *            list box style, the constructor, the Search, Delete, Display All, Save and Load button code
+ *            (following the class examples EmpGUI.java and FileApp.java) and the comments
  * @author Isabelly Berlezi, 25118935
  *
  */
@@ -31,6 +31,13 @@ public class SearchGUI extends javax.swing.JFrame {
         initComponents();
         getContentPane().setBackground(new java.awt.Color(255, 250, 236)); // cream page; set here because the content pane covers the frame
         jScrollPane1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 74, 173), 2)); // blue frame around the list
+        // hover and click feedback on every button
+        ButtonFeedback.add(searchBTN);
+        ButtonFeedback.add(deleteBTN);
+        ButtonFeedback.add(displayAllBTN);
+        ButtonFeedback.add(backBTN);
+        ButtonFeedback.add(saveBTN);
+        ButtonFeedback.add(loadBTN);
         manager = MemberManager.getInstance(); // the one list the whole app shares (singleton)
         displayTA.setText(manager.displayAll()); // the list shows as soon as the screen opens
     }

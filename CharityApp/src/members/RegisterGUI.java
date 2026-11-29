@@ -13,9 +13,9 @@ import javax.swing.JOptionPane;
  *
  * 29/11/2026
  *
- * @reference Written with GenAI help: the logo, fonts, colours and flat buttons, the constructor, the Add Member,
- *            Add Volunteer and View Records button code (following the class examples EmpGUI.java and
- *            EmployeeApp.java) and the comments
+ * @reference Written with GenAI help: the logo, fonts, colours, flat buttons with hover and click feedback, the
+ *            constructor, the Add Member, Add Volunteer and View Records button code (following the class
+ *            examples EmpGUI.java and EmployeeApp.java) and the comments
  * @author Isabelly Berlezi, 25118935
  *
  */
@@ -30,6 +30,11 @@ public class RegisterGUI extends javax.swing.JFrame {
     public RegisterGUI() {
         initComponents();
         getContentPane().setBackground(new java.awt.Color(255, 250, 236)); // cream page; set here because the content pane covers the frame
+        // hover and click feedback on every button
+        ButtonFeedback.add(addMemberBTN);
+        ButtonFeedback.add(addVolunteerBTN);
+        ButtonFeedback.add(viewRecordsBTN);
+        ButtonFeedback.add(backBTN);
         manager = MemberManager.getInstance(); // the one list the whole app shares (singleton)
     }
 

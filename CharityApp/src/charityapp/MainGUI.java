@@ -6,6 +6,7 @@ package charityapp;
 
 import events.EventsGUI;
 import information.InformationGUI;
+import members.ButtonFeedback;
 import members.RegisterGUI;
 
 /*
@@ -15,9 +16,9 @@ import members.RegisterGUI;
  *
  * 29/11/2026
  *
- * @reference Written with GenAI help: the logo, fonts, colours, flat buttons, Exit button (as in the class
- *            example PetitionGUI.java), the Members and Events button code (adapted from the class example
- *            EmployeeApp.java) and the comments
+ * @reference Written with GenAI help: the logo, fonts, colours, flat buttons with hover and click feedback,
+ *            Exit button (as in the class example PetitionGUI.java), the Members and Events button code
+ *            (adapted from the class example EmployeeApp.java) and the comments
  * @author Isabelly Berlezi, 25118935
  *
  */
@@ -31,6 +32,11 @@ public class MainGUI extends javax.swing.JFrame {
     public MainGUI() {
         initComponents();
         getContentPane().setBackground(new java.awt.Color(255, 250, 236)); // cream page; set here because the content pane covers the frame
+        // hover and click feedback on every button
+        ButtonFeedback.add(informationBTN);
+        ButtonFeedback.add(eventsBTN);
+        ButtonFeedback.add(membersBTN);
+        ButtonFeedback.add(exitBTN);
     }
 
     /**
