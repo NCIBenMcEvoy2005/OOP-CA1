@@ -17,17 +17,21 @@ public class EventsGUI extends javax.swing.JFrame {
     
     // Initialize the array of objects that will store all the events created via the form
     ArrayList<Events> currentEvents;
+    // A count, does something
     int count;
+    // Ticket number used to ensure the creation of several .dat files
     int ticketNo;
     /**
      * Creates new form EventsGUI
      */
     public EventsGUI() {
         initComponents();
-        getContentPane().setBackground(new java.awt.Color(255,196,108));
-        currentEvents= new ArrayList<>();
-        count = 0;
+        getContentPane().setBackground(new java.awt.Color(255,196,108)); // Changes background colour to light mustard yellow
+        currentEvents= new ArrayList<>(); // Calls the arraylist into play
+        count = 0; // initializes both count and ticketNo
         ticketNo = 0;
+        
+        // Hides fundraiser, volunteering and Comedy Night Event Assets 
         fundraiserInfoLBL.setVisible(false);
         onlineEventLBL.setVisible(false);
         onlineEventTrueBTN.setVisible(false);
@@ -147,6 +151,7 @@ public class EventsGUI extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setBackground(new java.awt.Color(255, 196, 129));
+        setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
 
         pageHeader.setFont(new java.awt.Font("Sans Serif Collection", 3, 24)); // NOI18N
         pageHeader.setText("CURRENT EVENTS");
@@ -163,14 +168,18 @@ public class EventsGUI extends javax.swing.JFrame {
         attendingL.setFont(new java.awt.Font("Sans Serif Collection", 1, 11)); // NOI18N
         attendingL.setText("ATTENDING");
 
+        fundraiserBTN.setBackground(new java.awt.Color(214, 58, 49));
         EventType.add(fundraiserBTN);
         fundraiserBTN.setFont(new java.awt.Font("Sans Serif Collection", 0, 11)); // NOI18N
         fundraiserBTN.setText("FUNDRAISER");
+        fundraiserBTN.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 255), 2));
         fundraiserBTN.addActionListener(this::fundraiserBTNActionPerformed);
 
+        volunteeringBTN.setBackground(new java.awt.Color(214, 58, 49));
         EventType.add(volunteeringBTN);
         volunteeringBTN.setFont(new java.awt.Font("Sans Serif Collection", 0, 11)); // NOI18N
         volunteeringBTN.setText("VOLUNTEERING");
+        volunteeringBTN.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 255), 2));
         volunteeringBTN.addActionListener(this::volunteeringBTNActionPerformed);
 
         eventTypeL.setFont(new java.awt.Font("Sans Serif Collection", 3, 11)); // NOI18N
@@ -245,23 +254,31 @@ public class EventsGUI extends javax.swing.JFrame {
         homeBTN.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 255), 2));
         homeBTN.addActionListener(this::homeBTNActionPerformed);
 
+        onlineEventTrueBTN.setBackground(new java.awt.Color(214, 58, 49));
         onlineEventTrueBTN.setFont(new java.awt.Font("Sans Serif Collection", 1, 11)); // NOI18N
         onlineEventTrueBTN.setText("Yes");
+        onlineEventTrueBTN.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 255), 2));
 
+        onlineEventFalseBTN.setBackground(new java.awt.Color(214, 58, 49));
         onlineEventFalseBTN.setFont(new java.awt.Font("Sans Serif Collection", 1, 11)); // NOI18N
         onlineEventFalseBTN.setText("Nah");
+        onlineEventFalseBTN.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 255), 2));
 
         fundraiserInfoTF.setBackground(new java.awt.Color(255, 255, 255));
         fundraiserInfoTF.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 74, 173), 2));
         jScrollPane11.setViewportView(fundraiserInfoTF);
 
+        volunteeringReoccuringTrueBTN.setBackground(new java.awt.Color(214, 58, 49));
         reoccuring.add(volunteeringReoccuringTrueBTN);
         volunteeringReoccuringTrueBTN.setFont(new java.awt.Font("Sans Serif Collection", 0, 11)); // NOI18N
         volunteeringReoccuringTrueBTN.setText("Yes");
+        volunteeringReoccuringTrueBTN.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 255), 2));
 
+        volunteeringReoccuringFalseBTN.setBackground(new java.awt.Color(214, 58, 49));
         reoccuring.add(volunteeringReoccuringFalseBTN);
         volunteeringReoccuringFalseBTN.setFont(new java.awt.Font("Sans Serif Collection", 0, 11)); // NOI18N
         volunteeringReoccuringFalseBTN.setText("Nah");
+        volunteeringReoccuringFalseBTN.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 255), 2));
 
         searchBarTF.setBackground(new java.awt.Color(255, 255, 255));
         searchBarTF.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 74, 173), 2));
@@ -297,14 +314,20 @@ public class EventsGUI extends javax.swing.JFrame {
         adultOnlyLBL.setFont(new java.awt.Font("Sans Serif Collection", 1, 11)); // NOI18N
         adultOnlyLBL.setText("Adult Only");
 
+        adultOnlyT.setBackground(new java.awt.Color(214, 58, 49));
         CNadultOnlyT.add(adultOnlyT);
         adultOnlyT.setText("Yes");
+        adultOnlyT.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 255), 2));
 
+        adultOnlyF.setBackground(new java.awt.Color(214, 58, 49));
         adultOnlyF.setText("Nah");
+        adultOnlyF.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 255), 2));
 
+        comedyNightBTN.setBackground(new java.awt.Color(214, 58, 49));
         EventType.add(comedyNightBTN);
         comedyNightBTN.setFont(new java.awt.Font("Sans Serif Collection", 0, 11)); // NOI18N
         comedyNightBTN.setText("COMEDY NIGHT");
+        comedyNightBTN.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 255), 2));
         comedyNightBTN.addActionListener(this::comedyNightBTNActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -314,67 +337,66 @@ public class EventsGUI extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addGroup(layout.createSequentialGroup()
+                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                .addComponent(fundraiserInfoLBL)
+                                .addComponent(fundraiserCatagoryBTN)
+                                .addComponent(jScrollPane11, javax.swing.GroupLayout.PREFERRED_SIZE, 222, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                    .addComponent(jScrollPane13)
+                                    .addComponent(jScrollPane12, javax.swing.GroupLayout.PREFERRED_SIZE, 232, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(volunteeringCatagoryLBL, javax.swing.GroupLayout.PREFERRED_SIZE, 57, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(volunteeringEDL))
+                                .addComponent(volunteeringInfoLBL)
+                                .addComponent(volunteeringReoccuringLBL)
+                                .addGroup(layout.createSequentialGroup()
+                                    .addComponent(volunteeringReoccuringTrueBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                    .addComponent(volunteeringReoccuringFalseBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addGroup(layout.createSequentialGroup()
+                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                .addGroup(layout.createSequentialGroup()
+                                    .addGap(0, 0, Short.MAX_VALUE)
+                                    .addComponent(pageHeader, javax.swing.GroupLayout.PREFERRED_SIZE, 227, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGroup(layout.createSequentialGroup()
+                                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                        .addComponent(jScrollPane7, javax.swing.GroupLayout.PREFERRED_SIZE, 187, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(nameL)
+                                        .addComponent(dateL)
+                                        .addComponent(jScrollPane8, javax.swing.GroupLayout.PREFERRED_SIZE, 187, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addGap(147, 147, 147)
+                                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                        .addComponent(locationL)
+                                        .addComponent(jScrollPane9, javax.swing.GroupLayout.PREFERRED_SIZE, 187, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(attendingL)
+                                        .addComponent(jScrollPane10, javax.swing.GroupLayout.PREFERRED_SIZE, 187, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addGap(0, 0, Short.MAX_VALUE)))
+                            .addGap(80, 80, 80)))
                     .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(fundraiserInfoLBL)
-                            .addComponent(fundraiserCatagoryBTN)
-                            .addComponent(jScrollPane11, javax.swing.GroupLayout.PREFERRED_SIZE, 222, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(onlineEventLBL)
                             .addGroup(layout.createSequentialGroup()
                                 .addComponent(onlineEventTrueBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(onlineEventFalseBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                .addComponent(volunteeringEDL)
-                                .addComponent(jScrollPane13)
-                                .addComponent(jScrollPane12, javax.swing.GroupLayout.PREFERRED_SIZE, 232, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addComponent(volunteeringCatagoryLBL, javax.swing.GroupLayout.PREFERRED_SIZE, 57, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addComponent(volunteeringInfoLBL)
-                            .addComponent(volunteeringReoccuringLBL)
-                            .addGroup(layout.createSequentialGroup()
-                                .addComponent(volunteeringReoccuringTrueBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(volunteeringReoccuringFalseBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 2, Short.MAX_VALUE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addGroup(layout.createSequentialGroup()
-                                .addGap(0, 0, Short.MAX_VALUE)
-                                .addComponent(pageHeader, javax.swing.GroupLayout.PREFERRED_SIZE, 227, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(layout.createSequentialGroup()
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jScrollPane7, javax.swing.GroupLayout.PREFERRED_SIZE, 187, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(nameL)
-                                    .addComponent(dateL)
-                                    .addComponent(jScrollPane8, javax.swing.GroupLayout.PREFERRED_SIZE, 187, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(locationL)
-                                    .addComponent(jScrollPane9, javax.swing.GroupLayout.PREFERRED_SIZE, 187, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(attendingL)
-                                    .addComponent(jScrollPane10, javax.swing.GroupLayout.PREFERRED_SIZE, 187, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                        .addGap(43, 43, 43)))
-                .addGap(37, 37, 37)
+                                .addComponent(onlineEventFalseBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(onlineEventLBL))
+                        .addGap(484, 484, 484)))
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                         .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                            .addComponent(createEventBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 76, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                            .addComponent(bookEventBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                            .addComponent(homeBTN))
-                        .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                                 .addGroup(layout.createSequentialGroup()
-                                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                        .addComponent(fundraiserBTN)
-                                        .addComponent(eventTypeL, javax.swing.GroupLayout.PREFERRED_SIZE, 76, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addComponent(eventTypeL, javax.swing.GroupLayout.PREFERRED_SIZE, 76, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addGap(108, 108, 108))
+                                .addGroup(layout.createSequentialGroup()
+                                    .addComponent(fundraiserBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 104, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addGap(92, 92, 92))
                                 .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
-                                    .addComponent(comedyNightBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                                    .addComponent(comedyNightBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 104, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)))
                             .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 373, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGroup(layout.createSequentialGroup()
                             .addComponent(comedyNightLBL, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -386,34 +408,31 @@ public class EventsGUI extends javax.swing.JFrame {
                             .addGap(187, 187, 187)
                             .addComponent(searchBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 52, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                            .addComponent(searchBarTF, javax.swing.GroupLayout.PREFERRED_SIZE, 222, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addComponent(searchBarTF, javax.swing.GroupLayout.PREFERRED_SIZE, 222, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                            .addComponent(createEventBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 164, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                            .addComponent(bookEventBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                            .addComponent(homeBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 144, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addComponent(lineUpLBL)
                     .addComponent(ticketPriceLBL)
-                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                        .addComponent(ticketPriceTF, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 184, Short.MAX_VALUE)
-                        .addComponent(lineUpTF, javax.swing.GroupLayout.Alignment.LEADING))
                     .addComponent(adultOnlyLBL)
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(adultOnlyT, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(adultOnlyF, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(adultOnlyF, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                        .addComponent(ticketPriceTF, javax.swing.GroupLayout.Alignment.LEADING)
+                        .addComponent(lineUpTF, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 184, Short.MAX_VALUE)))
                 .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(searchBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 19, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(pageHeader, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(searchBarTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(15, 15, 15)
-                        .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 227, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(displayBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 19, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
                         .addGap(77, 77, 77)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(layout.createSequentialGroup()
@@ -437,7 +456,7 @@ public class EventsGUI extends javax.swing.JFrame {
                                     .addComponent(volunteeringInfoLBL)
                                     .addComponent(fundraiserInfoLBL)
                                     .addComponent(comedyNightLBL))
-                                .addGap(35, 35, 35)
+                                .addGap(18, 18, 18)
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                                     .addComponent(fundraiserCatagoryBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 18, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addComponent(volunteeringCatagoryLBL, javax.swing.GroupLayout.PREFERRED_SIZE, 18, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -458,35 +477,51 @@ public class EventsGUI extends javax.swing.JFrame {
                         .addGap(18, 18, 18)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(layout.createSequentialGroup()
-                                .addComponent(onlineEventLBL, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                                    .addComponent(onlineEventTrueBTN)
-                                    .addComponent(onlineEventFalseBTN)))
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                            .addComponent(onlineEventLBL, javax.swing.GroupLayout.DEFAULT_SIZE, 31, Short.MAX_VALUE)
+                                            .addComponent(volunteeringEDL, javax.swing.GroupLayout.PREFERRED_SIZE, 16, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addComponent(onlineEventTrueBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addComponent(onlineEventFalseBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                        .addGap(14, 14, 14))
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addGap(22, 22, 22)
+                                        .addComponent(jScrollPane12)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)))
+                                .addComponent(volunteeringReoccuringLBL))
                             .addGroup(layout.createSequentialGroup()
-                                .addGap(14, 14, 14)
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                    .addComponent(volunteeringEDL, javax.swing.GroupLayout.PREFERRED_SIZE, 16, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(ticketPriceLBL, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE))
+                                .addComponent(ticketPriceLBL, javax.swing.GroupLayout.PREFERRED_SIZE, 16, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                    .addComponent(jScrollPane12)
-                                    .addComponent(ticketPriceTF))
-                                .addGap(18, 18, 18)
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                                    .addComponent(volunteeringReoccuringLBL, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(adultOnlyLBL, javax.swing.GroupLayout.PREFERRED_SIZE, 18, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addComponent(ticketPriceTF, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(adultOnlyLBL, javax.swing.GroupLayout.PREFERRED_SIZE, 18, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                                    .addComponent(volunteeringReoccuringTrueBTN)
-                                    .addComponent(volunteeringReoccuringFalseBTN)
                                     .addComponent(adultOnlyT)
-                                    .addComponent(adultOnlyF))))))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 14, Short.MAX_VALUE)
+                                    .addComponent(adultOnlyF))
+                                .addGap(0, 0, Short.MAX_VALUE)))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(volunteeringReoccuringFalseBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(volunteeringReoccuringTrueBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(53, 53, 53))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(searchBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 19, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(pageHeader, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(searchBarTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(15, 15, 15)
+                        .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 227, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(displayBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 19, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(bookEventBTN)
-                    .addComponent(createEventBTN)
-                    .addComponent(homeBTN))
+                    .addComponent(homeBTN, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(bookEventBTN, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(createEventBTN))
                 .addContainerGap())
         );
 
@@ -496,12 +531,12 @@ public class EventsGUI extends javax.swing.JFrame {
     private void homeBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_homeBTNActionPerformed
         //charityapp.MainGUI CAGUI = new charityapp.MainGUI();
         //CAGUI.setVisible(true);
-        this.dispose();
+        this.dispose(); // When exit button is pressed, GUI is closed and then CharityGUI is loaded
     }//GEN-LAST:event_homeBTNActionPerformed
     // Events Data Retriever
     private void createEventBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_createEventBTNActionPerformed
         // Create Events Function
-        String Name = nameTF.getText();
+        String Name = nameTF.getText(); // Gets the values entered into the textbars and stores them into variables
         String Date = dateTF.getText();
         String Location = locationTF.getText();
         int Attending = Integer.parseInt(attendingTF.getText());
@@ -539,9 +574,20 @@ public class EventsGUI extends javax.swing.JFrame {
             }
             ////////////////////////////////////////
         }else if(comedyNightBTN.isSelected()){
-            String lineUp;
-            Double ticketPrice;
-            Boolean adultOnly;
+            String eventType = "Comedy Night";
+            String lineUp = lineUpTF.getText();
+            Double ticketPrice = Double.valueOf(ticketPriceTF.getText());
+            if(adultOnlyT.isSelected()){
+                boolean adultOnly = true;
+                ComedyNight CN = new ComedyNight(lineUp, ticketPrice, adultOnly, Name, Date, Location, Attending, eventType);
+                currentEvents.add(CN);
+                resultTA.setText("Comedy Night Added");
+            }else{
+                boolean adultOnly = false;
+                ComedyNight CN = new ComedyNight(lineUp, ticketPrice, adultOnly, Name, Date, Location, Attending, eventType);
+                currentEvents.add(CN);
+                resultTA.setText("Comedy Night Added");
+            }
         }
     }//GEN-LAST:event_createEventBTNActionPerformed
 
@@ -571,11 +617,18 @@ public class EventsGUI extends javax.swing.JFrame {
     }//GEN-LAST:event_searchBTNActionPerformed
 
     private void bookEventBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bookEventBTNActionPerformed
-        // Book Events Function
-        String eName = JOptionPane.showInputDialog("Event Name");
-        String fName = JOptionPane.showInputDialog("First Name");
-        String contact = JOptionPane.showInputDialog("Email");
+        // Book Events Function /*
+        BookingGUI bgui = new BookingGUI(this);
+        bgui.setVisible(true);
+    }//GEN-LAST:event_bookEventBTNActionPerformed
+    
+    public void ticketPrinter(String eName, String fName, String contact){
+        BookingGUI bgui = new BookingGUI(this);
+        eName = bgui.getEventName();
+        fName = bgui.getCustomerName();
+        contact = bgui.getContact();
         String ticket = "";
+        int ticketNo = 0;
         
         for(int i = 0;i < currentEvents.size();i++){
             Events ev = currentEvents.get(i);
@@ -595,24 +648,21 @@ public class EventsGUI extends javax.swing.JFrame {
                     System.out.println("No Match, Looping Again");
             }
         }
-        
-        System.out.println(ticket);
-        
         ticketNo += 1;
         try{
-            String ticketName = "Event"+ticketNo+".dat";
+            String ticketName = "EventTicket.txt";
             File t = new File(ticketName);
             FileWriter fw = new FileWriter(t);
             BufferedWriter bw = new BufferedWriter(fw);
             bw.write(ticket);
             bw.close();
+            JOptionPane.showMessageDialog(null, "Ticket has been printed!");
         }catch (IOException e) {
             System.out.println("Uh Oh!");
-            //System.out.println(ticket);
+            System.out.println(ticket);
         }
-        
-    }//GEN-LAST:event_bookEventBTNActionPerformed
-
+    }
+    
     private void fundraiserBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_fundraiserBTNActionPerformed
         fundraiserInfoLBL.setVisible(true);
         onlineEventLBL.setVisible(true);
@@ -701,6 +751,11 @@ public class EventsGUI extends javax.swing.JFrame {
         adultOnlyT.setVisible(true);
         adultOnlyF.setVisible(true);
     }//GEN-LAST:event_comedyNightBTNActionPerformed
+
+    public ArrayList<Events> getCurrentEvents() {
+        return currentEvents;
+    }
+    
     
     /**
      * @param args the command line arguments

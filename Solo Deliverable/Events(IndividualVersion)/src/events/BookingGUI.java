@@ -2,10 +2,12 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
-package Events;
+package events;
 
+//import events.Events;
 import java.io.*;
 import java.util.ArrayList;
+import javax.swing.JOptionPane;
 /**
  *
  * @author Ben
@@ -13,12 +15,26 @@ import java.util.ArrayList;
 public class BookingGUI extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(BookingGUI.class.getName());
-
+    
+    ArrayList<Events> currentEvents;
+    String eName;
+    String fName;
+    String contact;
     /**
      * Creates new form BookingGUI
+     * @param egui
      */
-    public BookingGUI() {
+    
+    public BookingGUI(){
+    }
+    
+    public BookingGUI(EventsGUI egui) {
         initComponents();
+        getContentPane().setBackground(new java.awt.Color(255,196,108));
+        currentEvents = egui.getCurrentEvents();
+        eName = "";
+        fName = "";
+        contact = "";
     }
 
     /**
@@ -31,102 +47,169 @@ public class BookingGUI extends javax.swing.JFrame {
     private void initComponents() {
 
         jLabel1 = new javax.swing.JLabel();
-        jLabel2 = new javax.swing.JLabel();
-        eventName = new javax.swing.JTextField();
         jLabel3 = new javax.swing.JLabel();
         firstName = new javax.swing.JTextField();
         jLabel4 = new javax.swing.JLabel();
         contactInfo = new javax.swing.JTextField();
         bookBTN = new javax.swing.JButton();
         exitBTN = new javax.swing.JButton();
+        eventNameLBL = new javax.swing.JLabel();
+        eventNameTF = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
+        jLabel1.setFont(new java.awt.Font("Sans Serif Collection", 1, 22)); // NOI18N
         jLabel1.setText("Book An Event");
 
-        jLabel2.setText("Event Name");
-
+        jLabel3.setFont(new java.awt.Font("Sans Serif Collection", 0, 11)); // NOI18N
         jLabel3.setText("First Name");
 
+        firstName.setBackground(new java.awt.Color(255, 255, 255));
+        firstName.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 74, 173), 2));
+
+        jLabel4.setFont(new java.awt.Font("Sans Serif Collection", 0, 11)); // NOI18N
         jLabel4.setText("Contact");
 
+        contactInfo.setBackground(new java.awt.Color(255, 255, 255));
+        contactInfo.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 74, 173), 2));
+
+        bookBTN.setBackground(new java.awt.Color(214, 58, 49));
         bookBTN.setText("Book");
+        bookBTN.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 255), 2));
         bookBTN.addActionListener(this::bookBTNActionPerformed);
 
+        exitBTN.setBackground(new java.awt.Color(214, 58, 49));
         exitBTN.setText("Exit");
+        exitBTN.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 255), 2));
         exitBTN.addActionListener(this::exitBTNActionPerformed);
+
+        eventNameLBL.setFont(new java.awt.Font("Sans Serif Collection", 0, 11)); // NOI18N
+        eventNameLBL.setText("Event Name");
+
+        eventNameTF.setBackground(new java.awt.Color(255, 255, 255));
+        eventNameTF.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 74, 173), 2));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addGroup(layout.createSequentialGroup()
-                                .addComponent(jLabel2)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(eventName, javax.swing.GroupLayout.PREFERRED_SIZE, 264, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(layout.createSequentialGroup()
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jLabel3)
-                                    .addComponent(jLabel4))
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(firstName)
-                                    .addComponent(contactInfo)))
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                                .addComponent(jLabel1)
-                                .addGap(104, 104, 104)))
-                        .addGap(0, 43, Short.MAX_VALUE))
+                        .addGap(120, 120, 120)
+                        .addComponent(jLabel1)
+                        .addGap(0, 0, Short.MAX_VALUE))
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(bookBTN)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(exitBTN)))
+                        .addGap(26, 26, 26)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel3)
+                            .addComponent(jLabel4)
+                            .addComponent(eventNameLBL))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(eventNameTF)
+                            .addComponent(firstName)
+                            .addComponent(contactInfo, javax.swing.GroupLayout.DEFAULT_SIZE, 258, Short.MAX_VALUE))))
+                .addGap(40, 40, 40))
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(bookBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 88, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(exitBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 72, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jLabel1)
+                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(34, 34, 34)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(eventNameLBL)
+                    .addComponent(eventNameTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel2)
-                    .addComponent(eventName, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel3)
+                    .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 19, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(firstName, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel4)
+                    .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 19, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(contactInfo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(39, 39, 39)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(bookBTN)
-                    .addComponent(exitBTN))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(53, 53, 53)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(bookBTN, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(exitBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(0, 0, Short.MAX_VALUE)))
+                .addContainerGap())
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
     private void bookBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bookBTNActionPerformed
-        String eName = eventName.getText();
-        String fName = firstName.getText();
-        String contact = contactInfo.getText();
+        eName = eventNameTF.getText();
+        fName = firstName.getText();
+        contact = contactInfo.getText();
         String ticket = "";
         
-        
+        for(int i = 0;i < currentEvents.size();i++){
+            Events ev = currentEvents.get(i);
+            if(ev.getName().equals(eName)){
+                System.out.println("Match Found!");
+                ticket += "#############\n";
+                ticket += "Event Information\n";
+                ticket += "#############\n";
+                ticket += ev.toString();
+                ticket += "#############\n";
+                ticket += "Customer Information";
+                ticket += "#############\n";
+                ticket += "Customer Name: "+fName+"\n";
+                ticket += "Email: "+contact+"\n";
+                break;
+                }else{
+                    System.out.println("No Match, Looping Again");
+            }
+        }
+        try{
+            String ticketName = "EventTicket.txt";
+            File t = new File(ticketName);
+            FileWriter fw = new FileWriter(t);
+            BufferedWriter bw = new BufferedWriter(fw);
+            bw.write(ticket);
+            bw.close();
+            JOptionPane.showMessageDialog(null, "Ticket has been printed!");
+        }catch (IOException e) {
+            System.out.println("Uh Oh!");
+            System.out.println(ticket);
+        }
     }//GEN-LAST:event_bookBTNActionPerformed
 
     private void exitBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_exitBTNActionPerformed
         this.dispose();
     }//GEN-LAST:event_exitBTNActionPerformed
-
+    public void setEventName(String eName){
+        this.eName = eName;
+    }
+    
+    public void setCustomerName(String fName){
+        this.fName = fName;
+    }
+    
+    public void setContact(String contact){
+        this.contact = contact;
+    }
+    public String getEventName(){
+        return eName;
+    }
+    
+    public String getCustomerName(){
+        return fName;
+    }
+    
+    public String getContact(){
+        return contact;
+    }
     /**
      * @param args the command line arguments
      */
@@ -155,11 +238,11 @@ public class BookingGUI extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton bookBTN;
     private javax.swing.JTextField contactInfo;
-    private javax.swing.JTextField eventName;
+    private javax.swing.JLabel eventNameLBL;
+    private javax.swing.JTextField eventNameTF;
     private javax.swing.JButton exitBTN;
     private javax.swing.JTextField firstName;
     private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     // End of variables declaration//GEN-END:variables
