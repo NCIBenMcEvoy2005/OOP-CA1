@@ -45,7 +45,7 @@ public class FoodSupport extends Programme implements Budgetable{
     public double calculateBudget(int familySize){
         int householdAmt = Math.max(2,familySize);
         //reminder to fix import for math
-        return householdAmt*25; //baseline. searched up on google whats the realistic amt a family on a budget would spend weekly
+        return householdAmt*20; //baseline. searched up on google whats the realistic amt a family on a budget would spend weekly
     }
     
     

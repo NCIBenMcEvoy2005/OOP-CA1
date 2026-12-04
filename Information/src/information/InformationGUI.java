@@ -6,7 +6,8 @@ package information;
 
 // originally wanted to use arraylist. import java.util.ArrayList;
 import javax.swing.JOptionPane;
-//import charityapp.MainGUI; 
+//import charityapp.MainGUI;
+
 
 /**
  *
@@ -17,6 +18,7 @@ public class InformationGUI extends javax.swing.JFrame {
     //my array
     Programme[] programmes;
     int count;
+    //created a second GUI
     
     /**
      * Creates new form InformationGUI
@@ -30,15 +32,8 @@ public class InformationGUI extends javax.swing.JFrame {
         extraDetailsLBL.setVisible(false);
         yesRB.setVisible(false);
         noRB.setVisible(false);
-        lessThanFourRB.setVisible(false);
-        lessThanSixRB.setVisible(false);
-        moreThanSixRB.setVisible(false);
         cancelBTN.setVisible(false);
         proceedBtn.setVisible(false);
-        enterBtn.setVisible(false);
-        addBTN.setVisible(false);
-        printBTN.setVisible(false);
-        
         //ensuring the text areas wont be editable
         orgDetailsTA.setEditable(false);
         progDetailsTA.setEditable(false);
@@ -79,39 +74,17 @@ public class InformationGUI extends javax.swing.JFrame {
         foodBtn = new javax.swing.JRadioButton();
         progSearchTF = new javax.swing.JTextField();
         searchBtn = new javax.swing.JButton();
-        OrgLBL = new javax.swing.JLabel();
-        orgSearchTF = new javax.swing.JTextField();
         inputIDLbl = new javax.swing.JLabel();
         CharityDetTA = new javax.swing.JScrollPane();
         progDetailsTA = new javax.swing.JTextArea();
         CharityDet2TA = new javax.swing.JScrollPane();
         orgDetailsTA = new javax.swing.JTextArea();
         backBtn = new javax.swing.JButton();
-        printBTN = new javax.swing.JButton();
         extraDetailsLBL = new javax.swing.JLabel();
         yesRB = new javax.swing.JRadioButton();
         noRB = new javax.swing.JRadioButton();
         proceedBtn = new javax.swing.JButton();
-        lessThanFourRB = new javax.swing.JRadioButton();
-        lessThanSixRB = new javax.swing.JRadioButton();
         cancelBTN = new javax.swing.JButton();
-        budgetInputTF = new javax.swing.JTextField();
-        budgetLbl = new javax.swing.JLabel();
-        enterBtn = new javax.swing.JButton();
-        jPanel2 = new javax.swing.JPanel();
-        jCheckBox1 = new javax.swing.JCheckBox();
-        jCheckBox7 = new javax.swing.JCheckBox();
-        jCheckBox8 = new javax.swing.JCheckBox();
-        jCheckBox9 = new javax.swing.JCheckBox();
-        jCheckBox10 = new javax.swing.JCheckBox();
-        jCheckBox11 = new javax.swing.JCheckBox();
-        jCheckBox12 = new javax.swing.JCheckBox();
-        jCheckBox13 = new javax.swing.JCheckBox();
-        jCheckBox14 = new javax.swing.JCheckBox();
-        jCheckBox15 = new javax.swing.JCheckBox();
-        listLBL = new javax.swing.JLabel();
-        addBTN = new javax.swing.JButton();
-        moreThanSixRB = new javax.swing.JRadioButton();
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -150,6 +123,7 @@ public class InformationGUI extends javax.swing.JFrame {
         educationBtn.setBackground(new java.awt.Color(255, 196, 108));
         educationBtn.setFont(new java.awt.Font("Serif", 0, 14)); // NOI18N
         educationBtn.setText("Education Support Programme");
+        educationBtn.setBorder(null);
         educationBtn.addActionListener(this::educationBtnActionPerformed);
 
         okayBtn.setBackground(new java.awt.Color(0, 74, 173));
@@ -175,6 +149,7 @@ public class InformationGUI extends javax.swing.JFrame {
         foodBtn.setBackground(new java.awt.Color(255, 196, 108));
         foodBtn.setFont(new java.awt.Font("Serif", 0, 14)); // NOI18N
         foodBtn.setText("Food Support Programme");
+        foodBtn.setBorder(null);
         foodBtn.addActionListener(this::foodBtnActionPerformed);
 
         progSearchTF.setBackground(new java.awt.Color(255, 250, 236));
@@ -187,13 +162,6 @@ public class InformationGUI extends javax.swing.JFrame {
         searchBtn.setText("SEARCH");
         searchBtn.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
         searchBtn.addActionListener(this::searchBtnActionPerformed);
-
-        OrgLBL.setBackground(new java.awt.Color(255, 196, 108));
-        OrgLBL.setFont(new java.awt.Font("Serif", 0, 14)); // NOI18N
-        OrgLBL.setText("Organisation:");
-
-        orgSearchTF.setBackground(new java.awt.Color(255, 250, 236));
-        orgSearchTF.setFont(new java.awt.Font("Segoe UI Historic", 0, 12)); // NOI18N
 
         inputIDLbl.setBackground(new java.awt.Color(255, 196, 108));
         inputIDLbl.setFont(new java.awt.Font("Serif", 0, 14)); // NOI18N
@@ -220,21 +188,16 @@ public class InformationGUI extends javax.swing.JFrame {
         backBtn.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
         backBtn.addActionListener(this::backBtnActionPerformed);
 
-        printBTN.setBackground(new java.awt.Color(0, 74, 173));
-        printBTN.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        printBTN.setForeground(new java.awt.Color(255, 255, 255));
-        printBTN.setText("PRINT+");
-        printBTN.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
-        printBTN.addActionListener(this::printBTNActionPerformed);
-
         extraDetailsLBL.setFont(new java.awt.Font("Tw Cen MT", 1, 18)); // NOI18N
         extraDetailsLBL.setText("Would you like a weekly budget suggestion?");
         extraDetailsLBL.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(214, 58, 49)));
 
+        yesRB.setBackground(new java.awt.Color(255, 196, 108));
         yesRB.setFont(new java.awt.Font("Serif", 0, 12)); // NOI18N
         yesRB.setText("Yes");
         yesRB.addActionListener(this::yesRBActionPerformed);
 
+        noRB.setBackground(new java.awt.Color(255, 196, 108));
         noRB.setFont(new java.awt.Font("Serif", 0, 12)); // NOI18N
         noRB.setText("No");
         noRB.addActionListener(this::noRBActionPerformed);
@@ -246,14 +209,6 @@ public class InformationGUI extends javax.swing.JFrame {
         proceedBtn.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
         proceedBtn.addActionListener(this::proceedBtnActionPerformed);
 
-        lessThanFourRB.setFont(new java.awt.Font("Serif", 0, 12)); // NOI18N
-        lessThanFourRB.setText("Family of 2-4");
-        lessThanFourRB.addActionListener(this::lessThanFourRBActionPerformed);
-
-        lessThanSixRB.setFont(new java.awt.Font("Serif", 0, 12)); // NOI18N
-        lessThanSixRB.setText("Family of 4-6");
-        lessThanSixRB.addActionListener(this::lessThanSixRBActionPerformed);
-
         cancelBTN.setBackground(new java.awt.Color(0, 74, 173));
         cancelBTN.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         cancelBTN.setForeground(new java.awt.Color(255, 255, 255));
@@ -261,204 +216,59 @@ public class InformationGUI extends javax.swing.JFrame {
         cancelBTN.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
         cancelBTN.addActionListener(this::cancelBTNActionPerformed);
 
-        budgetInputTF.setBackground(new java.awt.Color(255, 250, 236));
-        budgetInputTF.setText("Input Weekly Budget");
-        budgetInputTF.addActionListener(this::budgetInputTFActionPerformed);
-
-        budgetLbl.setText("Budget:");
-
-        enterBtn.setBackground(new java.awt.Color(0, 74, 173));
-        enterBtn.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        enterBtn.setForeground(new java.awt.Color(255, 255, 255));
-        enterBtn.setText("ENTER");
-        enterBtn.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
-        enterBtn.addActionListener(this::enterBtnActionPerformed);
-
-        jPanel2.setBackground(new java.awt.Color(255, 250, 236));
-        jPanel2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(214, 58, 49)));
-
-        jCheckBox1.setBackground(new java.awt.Color(255, 250, 236));
-        jCheckBox1.setText("Chicke Parm");
-
-        jCheckBox7.setBackground(new java.awt.Color(255, 250, 236));
-        jCheckBox7.setText("Carbonara");
-
-        jCheckBox8.setBackground(new java.awt.Color(255, 250, 236));
-        jCheckBox8.setText("Sunday Roast");
-
-        jCheckBox9.setBackground(new java.awt.Color(255, 250, 236));
-        jCheckBox9.setText("Broccoli");
-
-        jCheckBox10.setBackground(new java.awt.Color(255, 250, 236));
-        jCheckBox10.setText("Oats");
-
-        jCheckBox11.setBackground(new java.awt.Color(255, 250, 236));
-        jCheckBox11.setText("Beef");
-
-        jCheckBox12.setBackground(new java.awt.Color(255, 250, 236));
-        jCheckBox12.setText("Oranges");
-
-        jCheckBox13.setBackground(new java.awt.Color(255, 250, 236));
-        jCheckBox13.setText("Water Pack");
-
-        jCheckBox14.setBackground(new java.awt.Color(255, 250, 236));
-        jCheckBox14.setText("Loaf");
-
-        jCheckBox15.setBackground(new java.awt.Color(255, 250, 236));
-        jCheckBox15.setText("jCheckBox15");
-
-        listLBL.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        listLBL.setText("Available Meals");
-
-        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
-        jPanel2.setLayout(jPanel2Layout);
-        jPanel2Layout.setHorizontalGroup(
-            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel2Layout.createSequentialGroup()
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(jPanel2Layout.createSequentialGroup()
-                                .addGap(14, 14, 14)
-                                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                        .addComponent(jCheckBox9, javax.swing.GroupLayout.PREFERRED_SIZE, 84, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addComponent(jCheckBox8, javax.swing.GroupLayout.PREFERRED_SIZE, 84, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addComponent(jCheckBox7, javax.swing.GroupLayout.PREFERRED_SIZE, 84, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                    .addComponent(jCheckBox10, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addGap(43, 43, 43))
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
-                                .addContainerGap()
-                                .addComponent(jCheckBox1, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(33, 33, 33)))
-                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jCheckBox15, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jCheckBox11, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jCheckBox12, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jCheckBox13, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jCheckBox14, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addGap(74, 74, 74)
-                        .addComponent(listLBL)))
-                .addContainerGap(19, Short.MAX_VALUE))
-        );
-        jPanel2Layout.setVerticalGroup(
-            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel2Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(listLBL)
-                .addGap(3, 3, 3)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jCheckBox1)
-                    .addComponent(jCheckBox11))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jCheckBox7)
-                    .addComponent(jCheckBox12))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jCheckBox8)
-                    .addComponent(jCheckBox13))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jCheckBox9)
-                    .addComponent(jCheckBox14))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jCheckBox10)
-                    .addComponent(jCheckBox15))
-                .addContainerGap(23, Short.MAX_VALUE))
-        );
-
-        addBTN.setBackground(new java.awt.Color(0, 74, 173));
-        addBTN.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        addBTN.setForeground(new java.awt.Color(255, 255, 255));
-        addBTN.setText("ADD");
-        addBTN.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
-        addBTN.addActionListener(this::addBTNActionPerformed);
-
-        moreThanSixRB.setFont(new java.awt.Font("Serif", 0, 12)); // NOI18N
-        moreThanSixRB.setText("Family of 6+");
-        moreThanSixRB.addActionListener(this::moreThanSixRBActionPerformed);
-
         javax.swing.GroupLayout backgroundJPLayout = new javax.swing.GroupLayout(backgroundJP);
         backgroundJP.setLayout(backgroundJPLayout);
         backgroundJPLayout.setHorizontalGroup(
             backgroundJPLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, backgroundJPLayout.createSequentialGroup()
-                .addGap(183, 183, 183)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(programmeLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 193, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGroup(backgroundJPLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addGroup(backgroundJPLayout.createSequentialGroup()
-                        .addGap(42, 42, 42)
-                        .addGroup(backgroundJPLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(cancelBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(noRB, javax.swing.GroupLayout.PREFERRED_SIZE, 98, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(yesRB, javax.swing.GroupLayout.PREFERRED_SIZE, 98, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addGroup(backgroundJPLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, backgroundJPLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                .addComponent(lessThanSixRB, javax.swing.GroupLayout.PREFERRED_SIZE, 98, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addComponent(lessThanFourRB, javax.swing.GroupLayout.PREFERRED_SIZE, 98, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addComponent(proceedBtn, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(moreThanSixRB, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 98, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(93, 93, 93))
-                    .addGroup(backgroundJPLayout.createSequentialGroup()
-                        .addGroup(backgroundJPLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(extraDetailsLBL, javax.swing.GroupLayout.PREFERRED_SIZE, 345, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addGroup(backgroundJPLayout.createSequentialGroup()
-                                .addComponent(addBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(130, 130, 130)
-                                .addComponent(printBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                        .addGap(50, 50, 50))))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, backgroundJPLayout.createSequentialGroup()
+                .addGap(139, 139, 139)
+                .addComponent(extraDetailsLBL, javax.swing.GroupLayout.PREFERRED_SIZE, 345, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(50, 50, 50))
+            .addGroup(backgroundJPLayout.createSequentialGroup()
+                .addGap(46, 46, 46)
+                .addGroup(backgroundJPLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, backgroundJPLayout.createSequentialGroup()
+                        .addComponent(exitBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(28, 28, 28)
+                        .addComponent(okayBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 98, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(79, 79, 79)
+                        .addComponent(searchBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 113, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(79, 79, 79)
+                        .addComponent(cancelBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(90, 90, 90)
+                        .addComponent(proceedBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(0, 110, Short.MAX_VALUE))
+                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, backgroundJPLayout.createSequentialGroup()
+                        .addGroup(backgroundJPLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, backgroundJPLayout.createSequentialGroup()
+                                .addComponent(educationBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 196, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(noRB, javax.swing.GroupLayout.PREFERRED_SIZE, 98, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, backgroundJPLayout.createSequentialGroup()
+                                .addComponent(foodBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 196, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(inputIDLbl)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(progSearchTF, javax.swing.GroupLayout.PREFERRED_SIZE, 113, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(163, 163, 163)
+                                .addComponent(yesRB, javax.swing.GroupLayout.PREFERRED_SIZE, 98, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+            .addGroup(backgroundJPLayout.createSequentialGroup()
                 .addGroup(backgroundJPLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(backgroundJPLayout.createSequentialGroup()
-                        .addGap(46, 46, 46)
-                        .addGroup(backgroundJPLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(backgroundJPLayout.createSequentialGroup()
-                                .addGroup(backgroundJPLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(foodBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 196, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(educationBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 196, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addGap(92, 92, 92)
-                                .addGroup(backgroundJPLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                    .addComponent(OrgLBL)
-                                    .addComponent(inputIDLbl))
-                                .addGap(18, 18, 18)
-                                .addGroup(backgroundJPLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(orgSearchTF, javax.swing.GroupLayout.PREFERRED_SIZE, 113, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(progSearchTF, javax.swing.GroupLayout.PREFERRED_SIZE, 113, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                            .addGroup(backgroundJPLayout.createSequentialGroup()
-                                .addComponent(exitBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(28, 28, 28)
-                                .addComponent(okayBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 98, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                    .addGroup(backgroundJPLayout.createSequentialGroup()
                         .addGap(37, 37, 37)
-                        .addGroup(backgroundJPLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(searchBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 113, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addGroup(backgroundJPLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                .addComponent(backBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGroup(backgroundJPLayout.createSequentialGroup()
-                                    .addComponent(CharityDet2TA, javax.swing.GroupLayout.PREFERRED_SIZE, 214, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addGap(18, 18, 18)
-                                    .addComponent(CharityDetTA, javax.swing.GroupLayout.PREFERRED_SIZE, 280, javax.swing.GroupLayout.PREFERRED_SIZE)))))
+                        .addGroup(backgroundJPLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(backBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(backgroundJPLayout.createSequentialGroup()
+                                .addComponent(CharityDet2TA, javax.swing.GroupLayout.PREFERRED_SIZE, 214, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(CharityDetTA, javax.swing.GroupLayout.PREFERRED_SIZE, 280, javax.swing.GroupLayout.PREFERRED_SIZE))))
                     .addGroup(backgroundJPLayout.createSequentialGroup()
                         .addGap(160, 160, 160)
                         .addComponent(pdetailsLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 230, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 91, Short.MAX_VALUE)
-                .addGroup(backgroundJPLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, backgroundJPLayout.createSequentialGroup()
-                        .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(63, 63, 63))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, backgroundJPLayout.createSequentialGroup()
-                        .addGroup(backgroundJPLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(enterBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addGroup(backgroundJPLayout.createSequentialGroup()
-                                .addComponent(budgetLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 49, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(budgetInputTF, javax.swing.GroupLayout.PREFERRED_SIZE, 183, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                        .addGap(79, 79, 79))))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         backgroundJPLayout.setVerticalGroup(
             backgroundJPLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -468,78 +278,49 @@ public class InformationGUI extends javax.swing.JFrame {
                     .addComponent(programmeLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(extraDetailsLBL))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(backgroundJPLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(foodBtn)
-                    .addComponent(inputIDLbl)
-                    .addComponent(progSearchTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(yesRB)
-                    .addComponent(lessThanFourRB))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(backgroundJPLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(OrgLBL)
-                    .addGroup(backgroundJPLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                        .addComponent(educationBtn)
-                        .addComponent(orgSearchTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(noRB)
-                        .addComponent(lessThanSixRB)))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(backgroundJPLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(backgroundJPLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                        .addComponent(exitBtn)
-                        .addComponent(okayBtn)
-                        .addComponent(searchBtn))
-                    .addGroup(backgroundJPLayout.createSequentialGroup()
-                        .addComponent(moreThanSixRB)
-                        .addGap(4, 4, 4)
-                        .addGroup(backgroundJPLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(proceedBtn)
-                            .addComponent(cancelBTN))))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 35, Short.MAX_VALUE)
+                        .addComponent(foodBtn)
+                        .addComponent(inputIDLbl)
+                        .addComponent(progSearchTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(yesRB))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(backgroundJPLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(noRB)
+                    .addComponent(educationBtn))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(backgroundJPLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(budgetInputTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(budgetLbl))
+                    .addComponent(exitBtn)
+                    .addComponent(okayBtn)
+                    .addComponent(searchBtn)
+                    .addComponent(cancelBTN)
+                    .addComponent(proceedBtn))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 80, Short.MAX_VALUE)
+                .addComponent(pdetailsLbl)
                 .addGroup(backgroundJPLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(backgroundJPLayout.createSequentialGroup()
-                        .addGap(2, 2, 2)
-                        .addComponent(pdetailsLbl)
-                        .addGroup(backgroundJPLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(backgroundJPLayout.createSequentialGroup()
-                                .addGap(18, 18, 18)
-                                .addComponent(CharityDet2TA, javax.swing.GroupLayout.PREFERRED_SIZE, 195, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, backgroundJPLayout.createSequentialGroup()
-                                .addGap(17, 17, 17)
-                                .addComponent(CharityDetTA))))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, backgroundJPLayout.createSequentialGroup()
-                        .addComponent(enterBtn)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addGroup(backgroundJPLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(backgroundJPLayout.createSequentialGroup()
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 31, Short.MAX_VALUE)
-                        .addComponent(backBtn)
-                        .addGap(32, 32, 32))
                     .addGroup(backgroundJPLayout.createSequentialGroup()
                         .addGap(18, 18, 18)
-                        .addGroup(backgroundJPLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(addBTN)
-                            .addComponent(printBTN))
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+                        .addComponent(CharityDet2TA, javax.swing.GroupLayout.PREFERRED_SIZE, 195, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, backgroundJPLayout.createSequentialGroup()
+                        .addGap(17, 17, 17)
+                        .addComponent(CharityDetTA)))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 30, Short.MAX_VALUE)
+                .addComponent(backBtn)
+                .addGap(32, 32, 32))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(backgroundJP, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(backgroundJP, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addComponent(backgroundJP, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 0, Short.MAX_VALUE))
         );
 
         pack();
@@ -573,6 +354,12 @@ public class InformationGUI extends javax.swing.JFrame {
                 pdetailsLbl.setVisible(true);
                 orgDetailsTA.setVisible(true);
                 progDetailsTA.setVisible(true);
+                //changes made: set visible for the weekly budget section when user choises foodsupport
+                extraDetailsLBL.setVisible(true); 
+                yesRB.setVisible(true);
+                noRB.setVisible(true); 
+                proceedBtn.setVisible(true); 
+                cancelBTN.setVisible(true); 
                 return;
                 }
             }
@@ -644,17 +431,14 @@ public class InformationGUI extends javax.swing.JFrame {
         this.dispose();*/
     }//GEN-LAST:event_backBtnActionPerformed
 
-    private void printBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_printBTNActionPerformed
-        // TODO add your handling code here:
-        //realised i needed to apply a file manipulation example in my code. This prints out the details of a weekly food budget meal for a user. 
-    }//GEN-LAST:event_printBTNActionPerformed
-
     private void yesRBActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_yesRBActionPerformed
         // TODO add your handling code here:
+        noRB.setSelected(false);
     }//GEN-LAST:event_yesRBActionPerformed
 
     private void noRBActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_noRBActionPerformed
         // TODO add your handling code here:
+        yesRB.setSelected(false);
     }//GEN-LAST:event_noRBActionPerformed
 
     private void cancelBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cancelBTNActionPerformed
@@ -664,33 +448,13 @@ public class InformationGUI extends javax.swing.JFrame {
 
     private void proceedBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_proceedBtnActionPerformed
         // TODO add your handling code here:
+        if (yesRB.isSelected()) {
+            new WeeklyBudgetGUI().setVisible(true);
+        } else{
+            dispose();
+        }
         
     }//GEN-LAST:event_proceedBtnActionPerformed
-
-    private void lessThanFourRBActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_lessThanFourRBActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_lessThanFourRBActionPerformed
-
-    private void lessThanSixRBActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_lessThanSixRBActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_lessThanSixRBActionPerformed
-
-    private void budgetInputTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_budgetInputTFActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_budgetInputTFActionPerformed
-
-    private void enterBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_enterBtnActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_enterBtnActionPerformed
-
-    private void addBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addBTNActionPerformed
-        // TODO add your handling code here:
-        
-    }//GEN-LAST:event_addBTNActionPerformed
-
-    private void moreThanSixRBActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_moreThanSixRBActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_moreThanSixRBActionPerformed
 
     /**
      * @param args the command line arguments
@@ -720,42 +484,20 @@ public class InformationGUI extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JScrollPane CharityDet2TA;
     private javax.swing.JScrollPane CharityDetTA;
-    private javax.swing.JLabel OrgLBL;
-    private javax.swing.JButton addBTN;
     private javax.swing.JButton backBtn;
     private javax.swing.JPanel backgroundJP;
-    private javax.swing.JTextField budgetInputTF;
-    private javax.swing.JLabel budgetLbl;
     private javax.swing.JButton cancelBTN;
     private javax.swing.JRadioButton educationBtn;
-    private javax.swing.JButton enterBtn;
     private javax.swing.JButton exitBtn;
     private javax.swing.JLabel extraDetailsLBL;
     private javax.swing.JRadioButton foodBtn;
     private javax.swing.JLabel inputIDLbl;
-    private javax.swing.JCheckBox jCheckBox1;
-    private javax.swing.JCheckBox jCheckBox10;
-    private javax.swing.JCheckBox jCheckBox11;
-    private javax.swing.JCheckBox jCheckBox12;
-    private javax.swing.JCheckBox jCheckBox13;
-    private javax.swing.JCheckBox jCheckBox14;
-    private javax.swing.JCheckBox jCheckBox15;
-    private javax.swing.JCheckBox jCheckBox7;
-    private javax.swing.JCheckBox jCheckBox8;
-    private javax.swing.JCheckBox jCheckBox9;
     private javax.swing.JPanel jPanel1;
-    private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
-    private javax.swing.JRadioButton lessThanFourRB;
-    private javax.swing.JRadioButton lessThanSixRB;
-    private javax.swing.JLabel listLBL;
-    private javax.swing.JRadioButton moreThanSixRB;
     private javax.swing.JRadioButton noRB;
     private javax.swing.JButton okayBtn;
     private javax.swing.JTextArea orgDetailsTA;
-    private javax.swing.JTextField orgSearchTF;
     private javax.swing.JLabel pdetailsLbl;
-    private javax.swing.JButton printBTN;
     private javax.swing.JButton proceedBtn;
     private javax.swing.JTextArea progDetailsTA;
     private javax.swing.JTextField progSearchTF;
