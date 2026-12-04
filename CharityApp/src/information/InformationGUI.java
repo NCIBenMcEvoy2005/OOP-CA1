@@ -6,7 +6,7 @@ package information;
 
 // originally wanted to use arraylist. import java.util.ArrayList;
 import javax.swing.JOptionPane;
-//import charityapp.MainGUI;
+import charityapp.MainGUI;
 
 
 /**
@@ -426,9 +426,9 @@ public class InformationGUI extends javax.swing.JFrame {
     private void backBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backBtnActionPerformed
         // TODO add your handling code here:
         /*will input code here to use as a back button which will direct user to the homepage/home GUI*/
-        /*MainGUI mainGUI =new MainGUI();
+        MainGUI mainGUI =new MainGUI();
         mainGUI.setVisible(true);
-        this.dispose();*/
+        this.dispose();
     }//GEN-LAST:event_backBtnActionPerformed
 
     private void yesRBActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_yesRBActionPerformed
