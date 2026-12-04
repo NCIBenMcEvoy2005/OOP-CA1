@@ -527,8 +527,8 @@ public class EventsGUI extends javax.swing.JFrame {
 
     private void homeBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_homeBTNActionPerformed
         // When exit button is pressed, GUI is closed and then CharityGUI is loaded
-        //charityapp.MainGUI CAGUI = new charityapp.MainGUI();
-        //CAGUI.setVisible(true);
+        charityapp.MainGUI CAGUI = new charityapp.MainGUI();
+        CAGUI.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_homeBTNActionPerformed
     
