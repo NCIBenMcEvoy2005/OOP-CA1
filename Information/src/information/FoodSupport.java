@@ -36,7 +36,7 @@ public class FoodSupport extends Programme implements Budgetable{
     
     //my overrides from budgetable interface. calcs weekly budget for a family.
     @Override
-    public String getBudgetDetails(int familySize){
+    public String getBudget(int familySize){
         double amt = calculateBudget(familySize);
         return "For a family of " +familySize+ " Your estimated budget would be: €" +amt;
     }

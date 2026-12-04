@@ -12,5 +12,5 @@ package information;
 //created interfzce budgetable for FoodSupport. 
 public interface Budgetable {
     double calculateBudget(int familySize);
-    String getBudgetDetails(int familySize);
+    String getBudget(int familySize);
 }
