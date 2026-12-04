@@ -27,11 +27,17 @@ public class Programme extends Organisation{
     }
     
     //set emthods
+    public void setProgrammeID(int programmeID) {
+        this.programmeID = programmeID;
+    }
     
     //get methods
-    
+    public int getProgrammeID(){
+        return programmeID;
+    }
+
     //my other methods
-    public String getProgrammeDetails(){
+    public String getProgrammeDetails() {
         return "Programme ID: " +programmeID+ "\nCharity: " +charityName+ "\nOur Mission: " +description+ "\n Year Founded: " +founded+ "\nEmail: " +email+ "\nPhone No: " +phone;
     }
     

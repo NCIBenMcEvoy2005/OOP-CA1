@@ -8,14 +8,13 @@ package information;
  *
  * @author annam
  */
-public class FoodSupport extends Programme{
+public class FoodSupport extends Programme implements Budgetable{
     //data members
     private int areaSupported;
     private int weeklyMeals;
     private String location;
     
     //constructors 
-
     public FoodSupport() {
     }
 
@@ -33,6 +32,20 @@ public class FoodSupport extends Programme{
     //my other methods
     public String getFoodDetails(){
         return "Locations supported: " +areaSupported+ "\n Meals distributed weekly: " +weeklyMeals+ "\nOur centres: " +location;
+    }
+    
+    //my overrides from budgetable interface. calcs weekly budget for a family.
+    @Override
+    public String getBudget(int familySize){
+        double amt = calculateBudget(familySize);
+        return "For a family of " +familySize+ " Your estimated budget would be: €" +amt;
+    }
+    
+    @Override
+    public double calculateBudget(int familySize){
+        int householdAmt = Math.max(2,familySize);
+        //reminder to fix import for math
+        return householdAmt*20; //baseline. searched up on google whats the realistic amt a family on a budget would spend weekly
     }
     
     
