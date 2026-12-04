@@ -17,8 +17,6 @@ public class EventsGUI extends javax.swing.JFrame {
     
     // Initialize the array of objects that will store all the events created via the form
     ArrayList<Events> currentEvents;
-    // A count, does something
-    int count;
     // Ticket number used to ensure the creation of several .dat files
     int ticketNo;
     /**
@@ -28,10 +26,9 @@ public class EventsGUI extends javax.swing.JFrame {
         initComponents();
         getContentPane().setBackground(new java.awt.Color(255,196,108)); // Changes background colour to light mustard yellow
         currentEvents= new ArrayList<>(); // Calls the arraylist into play
-        count = 0; // initializes both count and ticketNo
-        ticketNo = 0;
+        ticketNo = 0; // initializes ticketNo
         
-        // Hides fundraiser, volunteering and Comedy Night Event Assets 
+        // Hides fundraiser, volunteering and Comedy Night Event Assets upon loading the GUI
         fundraiserInfoLBL.setVisible(false);
         onlineEventLBL.setVisible(false);
         onlineEventTrueBTN.setVisible(false);
@@ -529,18 +526,28 @@ public class EventsGUI extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void homeBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_homeBTNActionPerformed
+        // When exit button is pressed, GUI is closed and then CharityGUI is loaded
         //charityapp.MainGUI CAGUI = new charityapp.MainGUI();
         //CAGUI.setVisible(true);
-        this.dispose(); // When exit button is pressed, GUI is closed and then CharityGUI is loaded
+        this.dispose();
     }//GEN-LAST:event_homeBTNActionPerformed
-    // Events Data Retriever
+    
+
     private void createEventBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_createEventBTNActionPerformed
         // Create Events Function
-        String Name = nameTF.getText(); // Gets the values entered into the textbars and stores them into variables
+        
+        // Gets the values entered into the textbars and stores them into variables
+        String Name = nameTF.getText(); 
         String Date = dateTF.getText();
         String Location = locationTF.getText();
         int Attending = Integer.parseInt(attendingTF.getText());
-        if(fundraiserBTN.isSelected()){
+        
+        // The three main if statements that filter the data based on the type of event
+        /////////////////////////////////////////Fundraiser Event Type///////////////////////////////////////////////////////////////
+        // Loads the data from the fundraiser text fields and then an if check changes the boolean value based on the respective button.
+        // The data is then inserted into an instance of Fundraisers before the whole instance is crammed into the currentEvents Array
+        // Success text is then loaded into Results text area
+        if(fundraiserBTN.isSelected()){ 
             String eventType = "Fundraiser";
             String catagory = fundraiserInfoTF.getText();
             if(onlineEventTrueBTN.isSelected()){
@@ -554,7 +561,10 @@ public class EventsGUI extends javax.swing.JFrame {
                 currentEvents.add(FEV);
                 resultTA.setText("Fundraiser Added!");
             }
-            //////////////////////////////////////////
+            /////////////////////////////////////////Volunteering Event Type////////////////////////////////////////////////////////////
+            // Loads the data from the volunteering event text fields and then an if check changes the boolean value based on the respective button.
+            // The data is then inserted into an instance of volunteering event before the whole instance is crammed into the currentEvents Array
+            // Success text is then loaded into Results text area
         }else if(volunteeringBTN.isSelected()){
             String eventType = "Volunteering";
             String catagory = volunteeringCatagoryTF.getText();
@@ -564,15 +574,16 @@ public class EventsGUI extends javax.swing.JFrame {
                 VolunteeringEvent VE = new VolunteeringEvent(reoccuring, EventLength, catagory,  Name, Date, Location, Attending, eventType);
                 currentEvents.add(VE);
                 resultTA.setText("Volunteering Event Added!");
-                count++;
             }else{
                 boolean reoccuring = false;
                 VolunteeringEvent VE = new VolunteeringEvent(reoccuring, EventLength, catagory,  Name, Date, Location, Attending, eventType);
                 currentEvents.add(VE);
                 resultTA.setText("Volunteering Event Added!");
-                count++;
             }
-            ////////////////////////////////////////
+            /////////////////////////////////////////Comedy Night Event Type////////////////////////////////////////////////////////////
+            // Loads the data from the Comedy Night text fields and then an if check changes the boolean value based on the respective button.
+            // The data is then inserted into an instance of Comedy Night before the whole instance is crammed into the currentEvents Array
+            // Success text is then loaded into Results text area
         }else if(comedyNightBTN.isSelected()){
             String eventType = "Comedy Night";
             String lineUp = lineUpTF.getText();
@@ -593,9 +604,13 @@ public class EventsGUI extends javax.swing.JFrame {
 
     private void searchBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchBTNActionPerformed
         // Search Events Function
+        // Cleans the result text area of any previous
         resultTA.setText("");
+        // A string takes in the name of the event the user entered into the search bar
         String userSearch = searchBarTF.getText();
+        // An if command checks the variable if it has no data (please try enter something please)
         if(userSearch != null){
+            // A for loop compares the inputted name to every single event in the array of objects
             for(int i = 0;i < currentEvents.size();i++){
                 Events ev = currentEvents.get(i);
                 if(ev.getName().equals(userSearch)){
@@ -605,6 +620,7 @@ public class EventsGUI extends javax.swing.JFrame {
                     System.out.println("No Match, Looping Again");
                 }
             }
+        // If the search is null,  every event is displayed in the text area instead
         }else if(userSearch == null){
             String displayText = "";
             for(int i = 0;i < currentEvents.size();i++){
@@ -617,53 +633,13 @@ public class EventsGUI extends javax.swing.JFrame {
     }//GEN-LAST:event_searchBTNActionPerformed
 
     private void bookEventBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bookEventBTNActionPerformed
-        // Book Events Function /*
+        // opens the booking GUI for the user to input info into
         BookingGUI bgui = new BookingGUI(this);
         bgui.setVisible(true);
     }//GEN-LAST:event_bookEventBTNActionPerformed
     
-    public void ticketPrinter(String eName, String fName, String contact){
-        BookingGUI bgui = new BookingGUI(this);
-        eName = bgui.getEventName();
-        fName = bgui.getCustomerName();
-        contact = bgui.getContact();
-        String ticket = "";
-        int ticketNo = 0;
-        
-        for(int i = 0;i < currentEvents.size();i++){
-            Events ev = currentEvents.get(i);
-            if(ev.getName().equals(eName)){
-                System.out.println("Match Found!");
-                ticket += "#############\n";
-                ticket += "Event Information\n";
-                ticket += "#############\n";
-                ticket += ev.toString();
-                ticket += "#############\n";
-                ticket += "Customer Information";
-                ticket += "#############\n";
-                ticket += "Customer Name: "+fName+"\n";
-                ticket += "Email: "+contact+"\n";
-                break;
-                }else{
-                    System.out.println("No Match, Looping Again");
-            }
-        }
-        ticketNo += 1;
-        try{
-            String ticketName = "EventTicket.txt";
-            File t = new File(ticketName);
-            FileWriter fw = new FileWriter(t);
-            BufferedWriter bw = new BufferedWriter(fw);
-            bw.write(ticket);
-            bw.close();
-            JOptionPane.showMessageDialog(null, "Ticket has been printed!");
-        }catch (IOException e) {
-            System.out.println("Uh Oh!");
-            System.out.println(ticket);
-        }
-    }
-    
     private void fundraiserBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_fundraiserBTNActionPerformed
+        //When fundraiser is selected, all other event type buttons are hidden until their respective button is selected
         fundraiserInfoLBL.setVisible(true);
         onlineEventLBL.setVisible(true);
         onlineEventTrueBTN.setVisible(true);
@@ -680,6 +656,7 @@ public class EventsGUI extends javax.swing.JFrame {
         volunteeringEDL.setVisible(false);
         volunteeringEDTF.setVisible(false);
         
+        comedyNightLBL.setVisible(false);
         lineUpLBL.setVisible(false);
         lineUpTF.setVisible(false);
         ticketPriceLBL.setVisible(false);
@@ -690,6 +667,7 @@ public class EventsGUI extends javax.swing.JFrame {
     }//GEN-LAST:event_fundraiserBTNActionPerformed
 
     private void volunteeringBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_volunteeringBTNActionPerformed
+        //When volunteering is selected, all other event type buttons are hidden until their respective button is selected
         fundraiserInfoLBL.setVisible(false);
         onlineEventLBL.setVisible(false);
         onlineEventTrueBTN.setVisible(false);
@@ -706,6 +684,7 @@ public class EventsGUI extends javax.swing.JFrame {
         volunteeringEDL.setVisible(true);
         volunteeringEDTF.setVisible(true);
         
+        comedyNightLBL.setVisible(false);
         lineUpLBL.setVisible(false);
         lineUpTF.setVisible(false);
         ticketPriceLBL.setVisible(false);
@@ -716,6 +695,8 @@ public class EventsGUI extends javax.swing.JFrame {
     }//GEN-LAST:event_volunteeringBTNActionPerformed
 
     private void displayBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_displayBTNActionPerformed
+        // A for loop loads every event's toString() function from the currentEvent array
+        // which is appended into 'displayText' and displayed in the resultTA
         String displayText = "";
         
             for(int i = 0;i < currentEvents.size();i++){
@@ -727,6 +708,7 @@ public class EventsGUI extends javax.swing.JFrame {
     }//GEN-LAST:event_displayBTNActionPerformed
 
     private void comedyNightBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_comedyNightBTNActionPerformed
+        //When Comedy Night is selected, all other event type buttons are hidden until their respective button is selected
         fundraiserInfoLBL.setVisible(false);
         onlineEventLBL.setVisible(false);
         onlineEventTrueBTN.setVisible(false);
@@ -743,6 +725,7 @@ public class EventsGUI extends javax.swing.JFrame {
         volunteeringEDL.setVisible(false);
         volunteeringEDTF.setVisible(false);
         
+        comedyNightLBL.setVisible(true);
         lineUpLBL.setVisible(true);
         lineUpTF.setVisible(true);
         ticketPriceLBL.setVisible(true);

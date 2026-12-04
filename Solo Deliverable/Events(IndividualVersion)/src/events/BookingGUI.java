@@ -20,9 +20,9 @@ public class BookingGUI extends javax.swing.JFrame {
     String eName;
     String fName;
     String contact;
+    int ticketNo;
     /**
      * Creates new form BookingGUI
-     * @param egui
      */
     
     public BookingGUI(){
@@ -35,6 +35,7 @@ public class BookingGUI extends javax.swing.JFrame {
         eName = "";
         fName = "";
         contact = "";
+        ticketNo = 0;
     }
 
     /**
@@ -148,11 +149,18 @@ public class BookingGUI extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void bookBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bookBTNActionPerformed
+        // Data is loaded from form into variables
         eName = eventNameTF.getText();
         fName = firstName.getText();
         contact = contactInfo.getText();
-        String ticket = "";
         
+        // Ticket will store the text that will go into the EventTicket.dat
+        // Ticket Number will catalog how many ticket have been made
+        String ticket = "";
+        ticketNo = 0;
+        
+        // This for loop goes through the Array to find the correct match for eventName.
+        // It then appends data into the ticket variable and breaks the loop 
         for(int i = 0;i < currentEvents.size();i++){
             Events ev = currentEvents.get(i);
             if(ev.getName().equals(eName)){
@@ -171,8 +179,12 @@ public class BookingGUI extends javax.swing.JFrame {
                     System.out.println("No Match, Looping Again");
             }
         }
+        // ticketNo helps differentiate the file name when the file is created
+        ticketNo += 1;
+        
+        // Both fileWriter and bufferedWriter are called into the class which creates the "EventTicketX.dat" file 
         try{
-            String ticketName = "EventTicket.txt";
+            String ticketName = "EventTicket"+ticketNo+".dat";
             File t = new File(ticketName);
             FileWriter fw = new FileWriter(t);
             BufferedWriter bw = new BufferedWriter(fw);
