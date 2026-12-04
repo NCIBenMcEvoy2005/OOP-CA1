@@ -46,6 +46,7 @@ public class WeeklyBudgetGUI extends javax.swing.JFrame {
     FoodSupport foodSupport = new FoodSupport();
     private void setBudget(int familySize){
         foodSupport.calculateBudget(familySize);
+        userInputTF.setText(String.valueOf(weeklyBudget));
     }
 
     /**
