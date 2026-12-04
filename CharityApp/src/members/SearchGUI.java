@@ -4,25 +4,46 @@
  */
 package members;
 
+import javax.swing.JOptionPane;
+
 /*
  * SearchGUI.java
  *
- * Rev 1
+ * Rev 2
  *
- * 10/11/2026
+ * 29/11/2026
  *
+ * @reference Written with GenAI help: the logo, fonts, colours, flat buttons with hover and click feedback
  * @author Isabelly Berlezi, 25118935
  *
  */
 public class SearchGUI extends javax.swing.JFrame {
-    
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(SearchGUI.class.getName());
+
+    private static final java.util.logging.Logger logger = java.util.logging.Logger
+            .getLogger(SearchGUI.class.getName());
+    private MemberManager manager; // the shared list this screen searches, deletes from, saves and loads
 
     /**
      * Creates new form SearchGUI
      */
     public SearchGUI() {
         initComponents();
+        getContentPane().setBackground(new java.awt.Color(255, 250, 236)); // cream page; set here because the content
+                                                                           // pane covers the frame
+        jScrollPane1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 74, 173), 2)); // blue
+                                                                                                               // frame
+                                                                                                               // around
+                                                                                                               // the
+                                                                                                               // list
+        // hover and click feedback on every button
+        ButtonFeedback.add(searchBTN);
+        ButtonFeedback.add(deleteBTN);
+        ButtonFeedback.add(displayAllBTN);
+        ButtonFeedback.add(backBTN);
+        ButtonFeedback.add(saveBTN);
+        ButtonFeedback.add(loadBTN);
+        manager = MemberManager.getInstance(); // the one list the whole app shares (singleton)
+        displayTA.setText(manager.displayAll()); // the list shows as soon as the screen opens
     }
 
     /**
@@ -45,116 +66,212 @@ public class SearchGUI extends javax.swing.JFrame {
         loadBTN = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         displayTA = new javax.swing.JTextArea();
+        logoLBL = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Members List");
 
-        titleLBL.setFont(new java.awt.Font("Hubballi", 0, 36)); // NOI18N
+        titleLBL.setFont(new java.awt.Font("SansSerif", 1, 24)); // NOI18N
+        titleLBL.setForeground(new java.awt.Color(214, 58, 49));
         titleLBL.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         titleLBL.setText("Members List");
 
-        nameLBL.setFont(new java.awt.Font("Hubballi", 0, 18)); // NOI18N
+        nameLBL.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
+        nameLBL.setForeground(new java.awt.Color(0, 74, 173));
         nameLBL.setText("NAME:");
 
-        searchBTN.setFont(new java.awt.Font("Hubballi", 0, 18)); // NOI18N
+        searchBTN.setBackground(new java.awt.Color(255, 222, 89));
+        searchBTN.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
+        searchBTN.setForeground(new java.awt.Color(0, 74, 173));
         searchBTN.setText("Search");
+        searchBTN.setContentAreaFilled(false);
+        searchBTN.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        searchBTN.setOpaque(true);
         searchBTN.addActionListener(this::searchBTNActionPerformed);
 
-        deleteBTN.setFont(new java.awt.Font("Hubballi", 0, 18)); // NOI18N
+        deleteBTN.setBackground(new java.awt.Color(255, 222, 89));
+        deleteBTN.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
+        deleteBTN.setForeground(new java.awt.Color(0, 74, 173));
         deleteBTN.setText("Delete");
+        deleteBTN.setContentAreaFilled(false);
+        deleteBTN.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        deleteBTN.setOpaque(true);
         deleteBTN.addActionListener(this::deleteBTNActionPerformed);
 
-        displayAllBTN.setFont(new java.awt.Font("Hubballi", 0, 18)); // NOI18N
+        displayAllBTN.setBackground(new java.awt.Color(255, 222, 89));
+        displayAllBTN.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
+        displayAllBTN.setForeground(new java.awt.Color(0, 74, 173));
         displayAllBTN.setText("Display All");
+        displayAllBTN.setContentAreaFilled(false);
+        displayAllBTN.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        displayAllBTN.setOpaque(true);
+        displayAllBTN.addActionListener(this::displayAllBTNActionPerformed);
 
-        backBTN.setFont(new java.awt.Font("Hubballi", 0, 18)); // NOI18N
+        backBTN.setBackground(new java.awt.Color(0, 74, 173));
+        backBTN.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
+        backBTN.setForeground(new java.awt.Color(255, 250, 236));
         backBTN.setText("< Back");
+        backBTN.setContentAreaFilled(false);
+        backBTN.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        backBTN.setOpaque(true);
         backBTN.addActionListener(this::backBTNActionPerformed);
 
-        saveBTN.setFont(new java.awt.Font("Hubballi", 0, 18)); // NOI18N
+        saveBTN.setBackground(new java.awt.Color(255, 222, 89));
+        saveBTN.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
+        saveBTN.setForeground(new java.awt.Color(0, 74, 173));
         saveBTN.setText("Save");
+        saveBTN.setContentAreaFilled(false);
+        saveBTN.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        saveBTN.setOpaque(true);
         saveBTN.addActionListener(this::saveBTNActionPerformed);
 
-        loadBTN.setFont(new java.awt.Font("Hubballi", 0, 18)); // NOI18N
+        loadBTN.setBackground(new java.awt.Color(255, 222, 89));
+        loadBTN.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
+        loadBTN.setForeground(new java.awt.Color(0, 74, 173));
         loadBTN.setText("Load");
+        loadBTN.setContentAreaFilled(false);
+        loadBTN.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        loadBTN.setOpaque(true);
+        loadBTN.addActionListener(this::loadBTNActionPerformed);
 
         displayTA.setColumns(20);
+        displayTA.setEditable(false);
+        displayTA.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
+        displayTA.setLineWrap(true);
         displayTA.setRows(5);
+        displayTA.setWrapStyleWord(true);
+        displayTA.setMargin(new java.awt.Insets(10, 12, 10, 12));
         jScrollPane1.setViewportView(displayTA);
+
+        logoLBL.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/logo_small.png"))); // NOI18N
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(14, 14, 14)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(layout.createSequentialGroup()
-                                .addComponent(backBTN)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(saveBTN)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(loadBTN))
-                            .addGroup(layout.createSequentialGroup()
-                                .addComponent(nameLBL)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(nameTF, javax.swing.GroupLayout.DEFAULT_SIZE, 314, Short.MAX_VALUE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(searchBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 84, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(layout.createSequentialGroup()
-                                .addComponent(deleteBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 226, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(displayAllBTN, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                            .addComponent(jScrollPane1)))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(135, 135, 135)
-                        .addComponent(titleLBL)))
-                .addGap(8, 8, 8))
-        );
+                layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addGroup(layout.createSequentialGroup()
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                        .addGroup(layout.createSequentialGroup()
+                                                .addGap(14, 14, 14)
+                                                .addGroup(layout
+                                                        .createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                                        .addGroup(layout.createSequentialGroup()
+                                                                .addComponent(backBTN)
+                                                                .addPreferredGap(
+                                                                        javax.swing.LayoutStyle.ComponentPlacement.RELATED,
+                                                                        javax.swing.GroupLayout.DEFAULT_SIZE,
+                                                                        Short.MAX_VALUE)
+                                                                .addComponent(saveBTN)
+                                                                .addPreferredGap(
+                                                                        javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                                                .addComponent(loadBTN))
+                                                        .addGroup(layout.createSequentialGroup()
+                                                                .addComponent(nameLBL)
+                                                                .addPreferredGap(
+                                                                        javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                                                .addComponent(nameTF,
+                                                                        javax.swing.GroupLayout.DEFAULT_SIZE, 314,
+                                                                        Short.MAX_VALUE)
+                                                                .addPreferredGap(
+                                                                        javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                                                .addComponent(searchBTN,
+                                                                        javax.swing.GroupLayout.PREFERRED_SIZE, 84,
+                                                                        javax.swing.GroupLayout.PREFERRED_SIZE))
+                                                        .addGroup(layout.createSequentialGroup()
+                                                                .addComponent(deleteBTN,
+                                                                        javax.swing.GroupLayout.PREFERRED_SIZE, 226,
+                                                                        javax.swing.GroupLayout.PREFERRED_SIZE)
+                                                                .addPreferredGap(
+                                                                        javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                                                .addComponent(displayAllBTN,
+                                                                        javax.swing.GroupLayout.DEFAULT_SIZE,
+                                                                        javax.swing.GroupLayout.DEFAULT_SIZE,
+                                                                        Short.MAX_VALUE))
+                                                        .addComponent(jScrollPane1)))
+                                        .addGroup(layout.createSequentialGroup()
+                                                .addGap(14, 14, 14)
+                                                .addComponent(logoLBL)
+                                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                                .addComponent(titleLBL)))
+                                .addGap(8, 8, 8)));
         layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(19, 19, 19)
-                .addComponent(titleLBL)
-                .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(nameLBL)
-                    .addComponent(nameTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(searchBTN))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(deleteBTN)
-                    .addComponent(displayAllBTN))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 197, Short.MAX_VALUE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(backBTN)
-                    .addComponent(loadBTN)
-                    .addComponent(saveBTN))
-                .addContainerGap())
-        );
+                layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addGroup(layout.createSequentialGroup()
+                                .addGap(19, 19, 19)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
+                                        .addComponent(logoLBL)
+                                        .addComponent(titleLBL))
+                                .addGap(18, 18, 18)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                        .addComponent(nameLBL)
+                                        .addComponent(nameTF, javax.swing.GroupLayout.PREFERRED_SIZE,
+                                                javax.swing.GroupLayout.DEFAULT_SIZE,
+                                                javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(searchBTN))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                        .addComponent(deleteBTN)
+                                        .addComponent(displayAllBTN))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 260, Short.MAX_VALUE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                        .addComponent(backBTN)
+                                        .addComponent(loadBTN)
+                                        .addComponent(saveBTN))
+                                .addContainerGap()));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    // shows the details of the person with the typed name
     private void searchBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchBTNActionPerformed
-        // TODO add your handling code here:
+        String name = nameTF.getText();
+        if (name.equals("")) {
+            JOptionPane.showMessageDialog(null, "Please enter a name");
+        } else {
+            String result = manager.search(name);
+            if (result.equals("")) {
+                JOptionPane.showMessageDialog(null, "No member or volunteer called " + name);
+            } else {
+                displayTA.setText(result);
+            }
+        }
     }//GEN-LAST:event_searchBTNActionPerformed
 
+    // deletes the person with the typed name, then shows everyone who is left
     private void deleteBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_deleteBTNActionPerformed
-        // TODO add your handling code here:
+        String name = nameTF.getText();
+        if (name.equals("")) {
+            JOptionPane.showMessageDialog(null, "Please enter a name");
+        } else if (manager.delete(name)) {
+            JOptionPane.showMessageDialog(null, name + " was deleted");
+            displayTA.setText(manager.displayAll());
+        } else {
+            JOptionPane.showMessageDialog(null, "No member or volunteer called " + name);
+        }
     }//GEN-LAST:event_deleteBTNActionPerformed
 
+    // closes this screen only; the Register screen stays open
     private void backBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backBTNActionPerformed
         dispose();
     }//GEN-LAST:event_backBTNActionPerformed
 
+    // saves everyone in the list to the file
     private void saveBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_saveBTNActionPerformed
-        // TODO add your handling code here:
+        manager.saveToFile();
     }//GEN-LAST:event_saveBTNActionPerformed
+
+    // shows everyone in the list
+    private void displayAllBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_displayAllBTNActionPerformed
+        displayTA.setText(manager.displayAll());
+    }//GEN-LAST:event_displayAllBTNActionPerformed
+
+    // loads everyone from the file, then shows them
+    private void loadBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_loadBTNActionPerformed
+        manager.loadFromFile();
+        displayTA.setText(manager.displayAll());
+    }//GEN-LAST:event_loadBTNActionPerformed
 
     /**
      * @param args the command line arguments
@@ -162,8 +279,11 @@ public class SearchGUI extends javax.swing.JFrame {
     public static void main(String args[]) {
         /* Set the Nimbus look and feel */
         //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
+        /*
+         * If Nimbus (introduced in Java SE 6) is not available, stay with the default
+         * look and feel.
+         * For details see
+         * http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html
          */
         try {
             for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
@@ -188,6 +308,7 @@ public class SearchGUI extends javax.swing.JFrame {
     private javax.swing.JTextArea displayTA;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JButton loadBTN;
+    private javax.swing.JLabel logoLBL;
     private javax.swing.JLabel nameLBL;
     private javax.swing.JTextField nameTF;
     private javax.swing.JButton saveBTN;

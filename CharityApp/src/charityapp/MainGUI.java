@@ -6,20 +6,22 @@ package charityapp;
 
 import events.EventsGUI;
 import information.InformationGUI;
+import members.ButtonFeedback;
 import members.RegisterGUI;
 
 /*
  * MainGUI.java
  *
- * Rev 1
+ * Rev 2
  *
- * 10/11/2026
+ * 29/11/2026
  *
+ * @reference Written with GenAI help: inserting the logo, fonts, colours, flat buttons with hover and click feedback and the comments for them
  * @author Isabelly Berlezi, 25118935
  *
  */
 public class MainGUI extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(MainGUI.class.getName());
 
     /**
@@ -27,6 +29,13 @@ public class MainGUI extends javax.swing.JFrame {
      */
     public MainGUI() {
         initComponents();
+        getContentPane().setBackground(new java.awt.Color(255, 250, 236)); // cream page; set here because the content
+                                                                           // pane covers the frame
+        // hover and click feedback on every button
+        ButtonFeedback.add(informationBTN);
+        ButtonFeedback.add(eventsBTN);
+        ButtonFeedback.add(membersBTN);
+        ButtonFeedback.add(exitBTN);
     }
 
     /**
@@ -39,76 +48,127 @@ public class MainGUI extends javax.swing.JFrame {
     private void initComponents() {
 
         titleLBL = new javax.swing.JLabel();
+        membersBTN = new javax.swing.JButton();
+        logoLBL = new javax.swing.JLabel();
+        exitBTN = new javax.swing.JButton();
         informationBTN = new javax.swing.JButton();
         eventsBTN = new javax.swing.JButton();
-        membersBTN = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Charity Management App");
 
-        titleLBL.setFont(new java.awt.Font("Hubballi", 1, 36)); // NOI18N
+        titleLBL.setFont(new java.awt.Font("SansSerif", 1, 24)); // NOI18N
+        titleLBL.setForeground(new java.awt.Color(214, 58, 49));
         titleLBL.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         titleLBL.setText("Charity Management App");
 
-        informationBTN.setFont(new java.awt.Font("Hubballi", 0, 24)); // NOI18N
+        membersBTN.setBackground(new java.awt.Color(255, 196, 108));
+        membersBTN.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
+        membersBTN.setForeground(new java.awt.Color(0, 74, 173));
+        membersBTN.setText("Members");
+        membersBTN.setContentAreaFilled(false);
+        membersBTN.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        membersBTN.setOpaque(true);
+        membersBTN.addActionListener(this::membersBTNActionPerformed);
+
+        logoLBL.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        logoLBL.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/logo.png"))); // NOI18N
+
+        exitBTN.setBackground(new java.awt.Color(0, 74, 173));
+        exitBTN.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
+        exitBTN.setForeground(new java.awt.Color(255, 250, 236));
+        exitBTN.setText("Exit");
+        exitBTN.setContentAreaFilled(false);
+        exitBTN.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        exitBTN.setOpaque(true);
+        exitBTN.addActionListener(this::exitBTNActionPerformed);
+
+        informationBTN.setBackground(new java.awt.Color(255, 196, 108));
+        informationBTN.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
+        informationBTN.setForeground(new java.awt.Color(0, 74, 173));
         informationBTN.setText("Information");
+        informationBTN.setContentAreaFilled(false);
+        informationBTN.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        informationBTN.setOpaque(true);
         informationBTN.addActionListener(this::informationBTNActionPerformed);
 
-        eventsBTN.setFont(new java.awt.Font("Hubballi", 0, 24)); // NOI18N
+        eventsBTN.setBackground(new java.awt.Color(255, 196, 108));
+        eventsBTN.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
+        eventsBTN.setForeground(new java.awt.Color(0, 74, 173));
         eventsBTN.setText("Events");
+        eventsBTN.setContentAreaFilled(false);
+        eventsBTN.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        eventsBTN.setOpaque(true);
         eventsBTN.addActionListener(this::eventsBTNActionPerformed);
-
-        membersBTN.setFont(new java.awt.Font("Hubballi", 0, 24)); // NOI18N
-        membersBTN.setText("Members");
-        membersBTN.addActionListener(this::membersBTNActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(54, 54, 54)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(eventsBTN, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(informationBTN, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(membersBTN, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addGap(47, 47, 47)
-                        .addComponent(titleLBL, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addGap(35, 35, 35)))
-                .addGap(50, 50, 50))
-        );
+                layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addGroup(layout.createSequentialGroup()
+                                .addGap(54, 54, 54)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                        .addComponent(membersBTN, javax.swing.GroupLayout.DEFAULT_SIZE,
+                                                javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                        .addGroup(javax.swing.GroupLayout.Alignment.TRAILING,
+                                                layout.createSequentialGroup()
+                                                        .addGap(41, 41, 41)
+                                                        .addComponent(titleLBL, javax.swing.GroupLayout.DEFAULT_SIZE,
+                                                                javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                                        .addGap(41, 41, 41))
+                                        .addComponent(logoLBL, javax.swing.GroupLayout.DEFAULT_SIZE,
+                                                javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                        .addGroup(javax.swing.GroupLayout.Alignment.TRAILING,
+                                                layout.createSequentialGroup()
+                                                        .addGap(0, 0, Short.MAX_VALUE)
+                                                        .addComponent(exitBTN))
+                                        .addComponent(informationBTN, javax.swing.GroupLayout.DEFAULT_SIZE,
+                                                javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                        .addComponent(eventsBTN, javax.swing.GroupLayout.DEFAULT_SIZE,
+                                                javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                                .addGap(50, 50, 50)));
         layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(38, 38, 38)
-                .addComponent(titleLBL)
-                .addGap(32, 32, 32)
-                .addComponent(informationBTN, javax.swing.GroupLayout.DEFAULT_SIZE, 89, Short.MAX_VALUE)
-                .addGap(18, 18, 18)
-                .addComponent(eventsBTN, javax.swing.GroupLayout.DEFAULT_SIZE, 88, Short.MAX_VALUE)
-                .addGap(18, 18, 18)
-                .addComponent(membersBTN, javax.swing.GroupLayout.DEFAULT_SIZE, 89, Short.MAX_VALUE)
-                .addGap(36, 36, 36))
-        );
+                layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addGroup(layout.createSequentialGroup()
+                                .addGap(24, 24, 24)
+                                .addComponent(logoLBL)
+                                .addGap(12, 12, 12)
+                                .addComponent(titleLBL)
+                                .addGap(24, 24, 24)
+                                .addComponent(informationBTN, javax.swing.GroupLayout.DEFAULT_SIZE, 60, Short.MAX_VALUE)
+                                .addGap(12, 12, 12)
+                                .addComponent(eventsBTN, javax.swing.GroupLayout.DEFAULT_SIZE, 60, Short.MAX_VALUE)
+                                .addGap(12, 12, 12)
+                                .addComponent(membersBTN, javax.swing.GroupLayout.DEFAULT_SIZE, 60, Short.MAX_VALUE)
+                                .addGap(18, 18, 18)
+                                .addComponent(exitBTN)
+                                .addGap(24, 24, 24)));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    // opens the Register screen (my members section)
     private void membersBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_membersBTNActionPerformed
         RegisterGUI registerGUI = new RegisterGUI();
         registerGUI.setVisible(true);
     }//GEN-LAST:event_membersBTNActionPerformed
 
-    private void eventsBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_eventsBTNActionPerformed
-        EventsGUI eventsGUI = new EventsGUI();
-        eventsGUI.setVisible(true);
-    }//GEN-LAST:event_eventsBTNActionPerformed
+    // closes the whole app
+    private void exitBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_exitBTNActionPerformed
+        System.exit(0);
+    }//GEN-LAST:event_exitBTNActionPerformed
 
+    // opens Anna's Information section
     private void informationBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_informationBTNActionPerformed
         InformationGUI informationGUI = new InformationGUI();
         informationGUI.setVisible(true);
     }//GEN-LAST:event_informationBTNActionPerformed
+
+    // opens Ben's Events section
+    private void eventsBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_eventsBTNActionPerformed
+        EventsGUI eventsGUI = new EventsGUI();
+        eventsGUI.setVisible(true);
+    }//GEN-LAST:event_eventsBTNActionPerformed
 
     /**
      * @param args the command line arguments
@@ -116,8 +176,11 @@ public class MainGUI extends javax.swing.JFrame {
     public static void main(String args[]) {
         /* Set the Nimbus look and feel */
         //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
+        /*
+         * If Nimbus (introduced in Java SE 6) is not available, stay with the default
+         * look and feel.
+         * For details see
+         * http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html
          */
         try {
             for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
@@ -129,6 +192,7 @@ public class MainGUI extends javax.swing.JFrame {
         } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
             logger.log(java.util.logging.Level.SEVERE, null, ex);
         }
+
         //</editor-fold>
 
         /* Create and display the form */
@@ -137,7 +201,9 @@ public class MainGUI extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton eventsBTN;
+    private javax.swing.JButton exitBTN;
     private javax.swing.JButton informationBTN;
+    private javax.swing.JLabel logoLBL;
     private javax.swing.JButton membersBTN;
     private javax.swing.JLabel titleLBL;
     // End of variables declaration//GEN-END:variables

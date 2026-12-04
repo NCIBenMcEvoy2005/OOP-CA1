@@ -4,25 +4,40 @@
  */
 package members;
 
+import javax.swing.JOptionPane;
+
 /*
  * RegisterGUI.java
  *
- * Rev 1
+ * Rev 2
  *
- * 08/11/2026
+ * 29/11/2026
  *
+ * @reference Written with GenAI help: the logo, fonts, colours, flat buttons with hover and click feedback, the
+ *            "Add member or volunteer" heading and "Register Member or Volunteer" window title, the "members only"
+ *            and "volunteers only" notes on the Donation and Skills labels, the constructor, the Add Member, Add
+ *            Volunteer and View Records button code (following the class examples EmpGUI.java and EmployeeApp.java)
+ *            and the comments
  * @author Isabelly Berlezi, 25118935
  *
  */
 public class RegisterGUI extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(RegisterGUI.class.getName());
+    private MemberManager manager; // the shared list this screen adds people to
 
     /**
      * Creates new form RegisterGUI
      */
     public RegisterGUI() {
         initComponents();
+        getContentPane().setBackground(new java.awt.Color(255, 250, 236)); // cream page; set here because the content pane covers the frame
+        // hover and click feedback on every button
+        ButtonFeedback.add(addMemberBTN);
+        ButtonFeedback.add(addVolunteerBTN);
+        ButtonFeedback.add(viewRecordsBTN);
+        ButtonFeedback.add(backBTN);
+        manager = MemberManager.getInstance(); // the one list the whole app shares (singleton)
     }
 
     /**
@@ -47,43 +62,72 @@ public class RegisterGUI extends javax.swing.JFrame {
         addVolunteerBTN = new javax.swing.JButton();
         viewRecordsBTN = new javax.swing.JButton();
         backBTN = new javax.swing.JButton();
+        logoLBL = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
-        setTitle("Register Member");
+        setTitle("Register Member or Volunteer");
 
-        titleLBL.setFont(new java.awt.Font("Hubballi", 1, 36)); // NOI18N
-        titleLBL.setText("Add member");
+        titleLBL.setFont(new java.awt.Font("SansSerif", 1, 24)); // NOI18N
+        titleLBL.setForeground(new java.awt.Color(214, 58, 49));
+        titleLBL.setText("Add member or volunteer");
 
-        nameLBL.setFont(new java.awt.Font("Hubballi", 0, 18)); // NOI18N
+        nameLBL.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
+        nameLBL.setForeground(new java.awt.Color(0, 74, 173));
         nameLBL.setText("NAME:");
 
-        emailLBL.setFont(new java.awt.Font("Hubballi", 0, 18)); // NOI18N
+        emailLBL.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
+        emailLBL.setForeground(new java.awt.Color(0, 74, 173));
         emailLBL.setText("EMAIL:");
 
         emailTF.addActionListener(this::emailTFActionPerformed);
 
-        donationLBL.setFont(new java.awt.Font("Hubballi", 0, 18)); // NOI18N
-        donationLBL.setText("DONATION:");
+        donationLBL.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
+        donationLBL.setForeground(new java.awt.Color(0, 74, 173));
+        donationLBL.setText("DONATION (members only):");
 
-        skillsLBL.setFont(new java.awt.Font("Hubballi", 0, 18)); // NOI18N
-        skillsLBL.setText("SKILLS:");
+        skillsLBL.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
+        skillsLBL.setForeground(new java.awt.Color(0, 74, 173));
+        skillsLBL.setText("SKILLS (volunteers only):");
 
         skillsTF.addActionListener(this::skillsTFActionPerformed);
 
-        addMemberBTN.setFont(new java.awt.Font("Hubballi", 0, 18)); // NOI18N
+        addMemberBTN.setBackground(new java.awt.Color(255, 222, 89));
+        addMemberBTN.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
+        addMemberBTN.setForeground(new java.awt.Color(0, 74, 173));
         addMemberBTN.setText("Add Member");
+        addMemberBTN.setContentAreaFilled(false);
+        addMemberBTN.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        addMemberBTN.setOpaque(true);
+        addMemberBTN.addActionListener(this::addMemberBTNActionPerformed);
 
-        addVolunteerBTN.setFont(new java.awt.Font("Hubballi", 0, 18)); // NOI18N
+        addVolunteerBTN.setBackground(new java.awt.Color(255, 222, 89));
+        addVolunteerBTN.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
+        addVolunteerBTN.setForeground(new java.awt.Color(0, 74, 173));
         addVolunteerBTN.setText("Add Volunteer");
+        addVolunteerBTN.setContentAreaFilled(false);
+        addVolunteerBTN.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        addVolunteerBTN.setOpaque(true);
         addVolunteerBTN.addActionListener(this::addVolunteerBTNActionPerformed);
 
-        viewRecordsBTN.setFont(new java.awt.Font("Hubballi", 0, 18)); // NOI18N
+        viewRecordsBTN.setBackground(new java.awt.Color(255, 196, 108));
+        viewRecordsBTN.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
+        viewRecordsBTN.setForeground(new java.awt.Color(0, 74, 173));
         viewRecordsBTN.setText("🔍 VIEW RECORDS ");
+        viewRecordsBTN.setContentAreaFilled(false);
+        viewRecordsBTN.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        viewRecordsBTN.setOpaque(true);
         viewRecordsBTN.addActionListener(this::viewRecordsBTNActionPerformed);
 
-        backBTN.setFont(new java.awt.Font("Hubballi", 0, 18)); // NOI18N
+        backBTN.setBackground(new java.awt.Color(0, 74, 173));
+        backBTN.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
+        backBTN.setForeground(new java.awt.Color(255, 250, 236));
         backBTN.setText("< Back");
+        backBTN.setContentAreaFilled(false);
+        backBTN.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        backBTN.setOpaque(true);
         backBTN.addActionListener(this::backBTNActionPerformed);
+
+        logoLBL.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/logo_small.png"))); // NOI18N
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -109,17 +153,22 @@ public class RegisterGUI extends javax.swing.JFrame {
                             .addGroup(layout.createSequentialGroup()
                                 .addComponent(addMemberBTN)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(addVolunteerBTN))
-                            .addComponent(titleLBL))
+                                .addComponent(addVolunteerBTN)))
                         .addGap(26, 26, 26)
-                        .addComponent(viewRecordsBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 211, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(viewRecordsBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 211, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(logoLBL)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(titleLBL)))
                 .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGap(15, 15, 15)
-                .addComponent(titleLBL)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
+                    .addComponent(logoLBL)
+                    .addComponent(titleLBL))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(nameLBL)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -159,18 +208,58 @@ public class RegisterGUI extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_skillsTFActionPerformed
 
+    // reads the form, makes a Volunteer and adds it to the list
     private void addVolunteerBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addVolunteerBTNActionPerformed
-        // TODO add your handling code here:
+        String name = nameTF.getText();
+        if (name.equals("")) {
+            JOptionPane.showMessageDialog(null, "Please enter a name");
+        } else if (skillsTF.getText().equals("")) {
+            JOptionPane.showMessageDialog(null, "Please enter the volunteer's skills");
+        } else {
+            Volunteer tempV = new Volunteer(name, emailTF.getText(), skillsTF.getText());
+            manager.addPerson(tempV);
+            JOptionPane.showMessageDialog(null, "Volunteer added");
+            clearFields();
+        }
     }//GEN-LAST:event_addVolunteerBTNActionPerformed
 
+    // closes this screen only; the main page stays open
     private void backBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backBTNActionPerformed
         dispose();
     }//GEN-LAST:event_backBTNActionPerformed
 
+    // opens the Members List screen
     private void viewRecordsBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_viewRecordsBTNActionPerformed
         SearchGUI searchGUI = new SearchGUI();
         searchGUI.setVisible(true);
     }//GEN-LAST:event_viewRecordsBTNActionPerformed
+
+    // reads the form, makes a Member and adds it to the list; letters in Donation are caught
+    // by the try/catch, so they show a message instead of crashing the app
+    private void addMemberBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addMemberBTNActionPerformed
+        String name = nameTF.getText();
+        if (name.equals("")) {
+            JOptionPane.showMessageDialog(null, "Please enter a name");
+        } else {
+            try {
+                double donation = Double.parseDouble(donationTF.getText());
+                Member tempM = new Member(name, emailTF.getText(), donation);
+                manager.addPerson(tempM);
+                JOptionPane.showMessageDialog(null, "Member added");
+                clearFields();
+            } catch (Exception e) {
+                JOptionPane.showMessageDialog(null, "Please enter the donation as a number, for example 10.50");
+            }
+        }
+    }//GEN-LAST:event_addMemberBTNActionPerformed
+
+    // empties the four text fields after someone is added
+    private void clearFields() {
+        nameTF.setText("");
+        emailTF.setText("");
+        donationTF.setText("");
+        skillsTF.setText("");
+    }
 
     /**
      * @param args the command line arguments
@@ -205,6 +294,7 @@ public class RegisterGUI extends javax.swing.JFrame {
     private javax.swing.JTextField donationTF;
     private javax.swing.JLabel emailLBL;
     private javax.swing.JTextField emailTF;
+    private javax.swing.JLabel logoLBL;
     private javax.swing.JLabel nameLBL;
     private javax.swing.JTextField nameTF;
     private javax.swing.JLabel skillsLBL;
