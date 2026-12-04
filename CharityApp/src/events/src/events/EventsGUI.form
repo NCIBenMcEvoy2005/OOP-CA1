@@ -383,7 +383,7 @@
         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
           <Font name="Sans Serif Collection" size="11" style="1"/>
         </Property>
-        <Property name="text" type="java.lang.String" value="ATTENDING"/>
+        <Property name="text" type="java.lang.String" value="NUMBER OF PEOPLE ATTENDING"/>
       </Properties>
     </Component>
     <Component class="javax.swing.JRadioButton" name="fundraiserBTN">
@@ -547,7 +547,7 @@
         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
           <Font name="Sans Serif Collection" size="11" style="1"/>
         </Property>
-        <Property name="text" type="java.lang.String" value="Event Duration"/>
+        <Property name="text" type="java.lang.String" value="Event Duration (In hours)"/>
       </Properties>
     </Component>
     <Component class="javax.swing.JLabel" name="volunteeringCatagoryLBL">
@@ -746,7 +746,7 @@
         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
           <Font name="Sans Serif Collection" size="11" style="1"/>
         </Property>
-        <Property name="text" type="java.lang.String" value="Nah"/>
+        <Property name="text" type="java.lang.String" value="No"/>
         <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
           <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
             <LineBorder thickness="2">
@@ -811,7 +811,7 @@
         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
           <Font name="Sans Serif Collection" size="11" style="0"/>
         </Property>
-        <Property name="text" type="java.lang.String" value="Nah"/>
+        <Property name="text" type="java.lang.String" value="No"/>
         <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
           <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
             <LineBorder thickness="2">
@@ -967,7 +967,7 @@
         <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
           <Color blue="31" green="3a" red="d6" type="rgb"/>
         </Property>
-        <Property name="text" type="java.lang.String" value="Nah"/>
+        <Property name="text" type="java.lang.String" value="No"/>
         <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
           <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
             <LineBorder thickness="2">

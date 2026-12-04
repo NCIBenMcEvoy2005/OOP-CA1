@@ -190,7 +190,7 @@ public class BookingGUI extends javax.swing.JFrame {
             BufferedWriter bw = new BufferedWriter(fw);
             bw.write(ticket);
             bw.close();
-            JOptionPane.showMessageDialog(null, "Ticket has been printed!");
+            JOptionPane.showMessageDialog(null, "Ticket has been printed!\n It can be found in the events folder of this project!");
         }catch (IOException e) {
             System.out.println("Uh Oh!");
             System.out.println(ticket);

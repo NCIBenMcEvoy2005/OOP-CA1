@@ -163,7 +163,7 @@ public class EventsGUI extends javax.swing.JFrame {
         locationL.setText("LOCATION");
 
         attendingL.setFont(new java.awt.Font("Sans Serif Collection", 1, 11)); // NOI18N
-        attendingL.setText("ATTENDING");
+        attendingL.setText("NUMBER OF PEOPLE ATTENDING");
 
         fundraiserBTN.setBackground(new java.awt.Color(214, 58, 49));
         EventType.add(fundraiserBTN);
@@ -202,7 +202,7 @@ public class EventsGUI extends javax.swing.JFrame {
         onlineEventLBL.setText("Online Event?");
 
         volunteeringEDL.setFont(new java.awt.Font("Sans Serif Collection", 1, 11)); // NOI18N
-        volunteeringEDL.setText("Event Duration");
+        volunteeringEDL.setText("Event Duration (In hours)");
 
         volunteeringCatagoryLBL.setFont(new java.awt.Font("Sans Serif Collection", 1, 11)); // NOI18N
         volunteeringCatagoryLBL.setText("Catagory");
@@ -258,7 +258,7 @@ public class EventsGUI extends javax.swing.JFrame {
 
         onlineEventFalseBTN.setBackground(new java.awt.Color(214, 58, 49));
         onlineEventFalseBTN.setFont(new java.awt.Font("Sans Serif Collection", 1, 11)); // NOI18N
-        onlineEventFalseBTN.setText("Nah");
+        onlineEventFalseBTN.setText("No");
         onlineEventFalseBTN.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 255), 2));
 
         fundraiserInfoTF.setBackground(new java.awt.Color(255, 255, 255));
@@ -274,7 +274,7 @@ public class EventsGUI extends javax.swing.JFrame {
         volunteeringReoccuringFalseBTN.setBackground(new java.awt.Color(214, 58, 49));
         reoccuring.add(volunteeringReoccuringFalseBTN);
         volunteeringReoccuringFalseBTN.setFont(new java.awt.Font("Sans Serif Collection", 0, 11)); // NOI18N
-        volunteeringReoccuringFalseBTN.setText("Nah");
+        volunteeringReoccuringFalseBTN.setText("No");
         volunteeringReoccuringFalseBTN.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 255), 2));
 
         searchBarTF.setBackground(new java.awt.Color(255, 255, 255));
@@ -317,7 +317,7 @@ public class EventsGUI extends javax.swing.JFrame {
         adultOnlyT.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 255), 2));
 
         adultOnlyF.setBackground(new java.awt.Color(214, 58, 49));
-        adultOnlyF.setText("Nah");
+        adultOnlyF.setText("No");
         adultOnlyF.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 255), 2));
 
         comedyNightBTN.setBackground(new java.awt.Color(214, 58, 49));
