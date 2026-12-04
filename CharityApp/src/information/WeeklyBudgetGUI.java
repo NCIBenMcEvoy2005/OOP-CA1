@@ -28,8 +28,11 @@ public class WeeklyBudgetGUI extends javax.swing.JFrame {
     
     public WeeklyBudgetGUI() {
         initComponents();
+        //visibility
         menuTA.setEditable(false);
         menuTA.setVisible(false);
+        extraDetailsTA.setEditable(false);
+        extraDetailsTA.setVisible(false);
     }
     
     String[] mealNames = {
@@ -45,8 +48,7 @@ public class WeeklyBudgetGUI extends javax.swing.JFrame {
     
     FoodSupport foodSupport = new FoodSupport();
     private void setBudget(int familySize){
-        foodSupport.calculateBudget(familySize);
-        userInputTF.setText(String.valueOf(weeklyBudget));
+        weeklyBudget = foodSupport.calculateBudget(familySize);
     }
 
     /**
@@ -68,6 +70,8 @@ public class WeeklyBudgetGUI extends javax.swing.JFrame {
         menuTA = new javax.swing.JTextArea();
         addBTN = new javax.swing.JButton();
         enterMealTF = new javax.swing.JTextField();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        extraDetailsTA = new javax.swing.JTextArea();
         backToInfoBTN = new javax.swing.JButton();
         printBTN = new javax.swing.JButton();
         lessThan4RB = new javax.swing.JRadioButton();
@@ -117,9 +121,13 @@ public class WeeklyBudgetGUI extends javax.swing.JFrame {
 
         enterMealTF.setBackground(new java.awt.Color(255, 250, 236));
         enterMealTF.setFont(new java.awt.Font("Tw Cen MT", 0, 14)); // NOI18N
-        enterMealTF.setText("choose via Number");
         enterMealTF.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
         enterMealTF.addActionListener(this::enterMealTFActionPerformed);
+
+        extraDetailsTA.setBackground(new java.awt.Color(255, 250, 236));
+        extraDetailsTA.setColumns(20);
+        extraDetailsTA.setRows(5);
+        jScrollPane2.setViewportView(extraDetailsTA);
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -129,26 +137,34 @@ public class WeeklyBudgetGUI extends javax.swing.JFrame {
                 .addContainerGap()
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 213, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel2Layout.createSequentialGroup()
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(addBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(addBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(16, 16, 16))
                     .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addGap(28, 28, 28)
-                        .addComponent(enterMealTF, javax.swing.GroupLayout.DEFAULT_SIZE, 157, Short.MAX_VALUE)))
-                .addGap(18, 18, 18))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(enterMealTF)
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 174, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(0, 0, Short.MAX_VALUE)))
+                        .addContainerGap())))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jScrollPane1)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 211, Short.MAX_VALUE))
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addGap(22, 22, 22)
+                        .addComponent(enterMealTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(addBTN)
+                        .addGap(18, 18, 18)
+                        .addComponent(jScrollPane2)))
                 .addContainerGap())
-            .addGroup(jPanel2Layout.createSequentialGroup()
-                .addGap(66, 66, 66)
-                .addComponent(enterMealTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(8, 8, 8)
-                .addComponent(addBTN)
-                .addContainerGap(109, Short.MAX_VALUE))
         );
 
         backToInfoBTN.setBackground(new java.awt.Color(0, 74, 173));
@@ -202,17 +218,19 @@ public class WeeklyBudgetGUI extends javax.swing.JFrame {
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                 .addComponent(enterBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE))))
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(45, 45, 45)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addComponent(backToInfoBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(printBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(196, 196, 196)
                         .addComponent(budgetTitleLBL, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(55, Short.MAX_VALUE))
+                .addContainerGap(89, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                .addGap(0, 0, Short.MAX_VALUE)
+                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(45, 45, 45)
+                .addComponent(backToInfoBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(printBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(46, 46, 46))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -269,21 +287,33 @@ public class WeeklyBudgetGUI extends javax.swing.JFrame {
         File f;
         FileReader fr;
         BufferedReader br;
+        menuTA.setVisible(true);
+        jPanel2.setVisible(true);
+        jScrollPane2.setVisible(true);
+        extraDetailsTA.setVisible(true);
         
-        try{
-            f = new File("weekly_budget.txt");//new file
+        try {
+            f = new File("weekly_budget.txt");
+            if (!f.exists()) {
+            f.createNewFile();
+            menuTA.setText("No inputs made yet.");
+            return;
+        }
+            
             fr = new FileReader(f);
             br = new BufferedReader(fr);
             menuTA.setText("");
-            String line = br.readLine();
-            while (line != null) {
-            menuTA.append(line + "\n");
-            line = br.readLine();
+            String line;
+            while ((line = br.readLine()) != null){
+                menuTA.append(line + "\n");
+                if (line.startsWith("Budget:") || line.startsWith("Total:")) {
+                    extraDetailsTA.append(line + "\n");
+                }
             }
             br.close();
-        } catch(FileNotFoundException fnf){
-            JOptionPane.showMessageDialog(null, "No file to write to");   
-        } catch(IOException e){
+        } catch(FileNotFoundException fnf) {
+            JOptionPane.showMessageDialog(null, "No file to write to");
+        } catch(IOException e) {
             JOptionPane.showMessageDialog(rootPane, "Error reading from file");
         }
     }//GEN-LAST:event_printBTNActionPerformed
@@ -293,73 +323,73 @@ public class WeeklyBudgetGUI extends javax.swing.JFrame {
         //redid this section using Gemini
         String cleaned = enterMealTF.getText().trim().replace(".", "").trim();
         if (cleaned.isEmpty()) {
-            userInputLBL.setText("Type e.g. 1.");
-            return;
+        return;
     }
+
         int id;
         try {
             id = Integer.parseInt(cleaned);
-    }catch(NumberFormatException e) {
-        userInputLBL.setText("Use no. 1.-10.");
+    }catch (NumberFormatException e) {
         return;
     }
-    if (id < 1 || id > mealNames.length) {
-        userInputLBL.setText("Pick 1.-" + mealNames.length + ".");
+
+        if (id < 1 || id > mealNames.length) {
         return;
     }
+
         chosenMeal.add(id - 1);
         enterMealTF.setText("");
-        int choice = JOptionPane.showConfirmDialog(
-            this,
-            "Would you like to add more?",
-            "Add More Meals",
-            JOptionPane.YES_NO_OPTION
-        );
 
-        if (choice == JOptionPane.YES_OPTION) {
-            userInputLBL.setText("Next (e.g. 2.):");
-            return;
-        }
+        int choice = JOptionPane.showConfirmDialog(
+        this, "Would you like to add more?", "Add More Meals", JOptionPane.YES_NO_OPTION
+    );
+
+    if (choice == JOptionPane.YES_OPTION) {
+        return;
+}
 
         double total = 0.0;
         for (int idx : chosenMeal) {
             total += mealPrices[idx];
-    }
-
-        int cheapestAmt = 0;
-        for (int i = 1; i < mealPrices.length; i++) {
-            if (mealPrices[i] < mealPrices[cheapestAmt]) {
-                cheapestAmt = i;
         }
-    }
 
-        if (total > weeklyBudget) {
+            if (total > weeklyBudget) {
+                int cheapestAmt = 0;
+                for (int i = 1; i < mealPrices.length; i++) {
+                    if (mealPrices[i] < mealPrices[cheapestAmt]) {
+                        cheapestAmt = i;
+                }
+        }
+
             int expensive = 0;
             for (int i = 1; i < chosenMeal.size(); i++) {
                 if (mealPrices[chosenMeal.get(i)] > mealPrices[chosenMeal.get(expensive)]) {
-                    expensive = i;
+                expensive = i;
             }
-        }
-        int highestAmt = chosenMeal.get(expensive);
-        double newTotal = total - mealPrices[highestAmt] + mealPrices[cheapestAmt];
-
-        userInputLBL.setText(
-            "You are over €" + String.format("%.2f", weeklyBudget)
-            + " (€" + String.format("%.2f", total) + "). Swap "
-            + mealNames[highestAmt] + " to " + mealNames[cheapestAmt]
-            + " (€" + String.format("%.2f", newTotal) + ")"
-        );
-        return;
     }
+
+            int highestAmt = chosenMeal.get(expensive);
+            double newTotal = total - mealPrices[highestAmt] + mealPrices[cheapestAmt];
+
+            extraDetailsTA.setText(
+            "Over budget (€" + String.format("%.2f", weeklyBudget)+ " vs €" + String.format("%.2f", total) + ").\nSwap "+ mealNames[highestAmt] + " -> " + mealNames[cheapestAmt]+ " (€" + String.format("%.2f", newTotal) + ")"
+        );
+
+        extraDetailsTA.setVisible(true);
+            return;
+    }
+
+        extraDetailsTA.setText("");
 
         String itemsText = "";
         for (int i = 0; i < chosenMeal.size(); i++) {
             int idx = chosenMeal.get(i);
             if (i > 0) {
-            itemsText += ", ";
-        }
-            itemsText += (i + 1) + ". " + mealNames[idx] + " (€" + String.format("%.2f", mealPrices[idx]) + ")";
+                itemsText += ", ";
     }
+        itemsText += (i + 1) + ". " + mealNames[idx] + " (€" + String.format("%.2f", mealPrices[idx]) + ")";
+}
+
         File f;
         FileWriter fw;
         BufferedWriter bw;
@@ -374,12 +404,13 @@ public class WeeklyBudgetGUI extends javax.swing.JFrame {
             bw.newLine();
             bw.write("Total: €" + String.format("%.2f", total));
             bw.newLine();
-            bw.write("__________________"); //seperatior
+            bw.write("__________________"); // separator
             bw.newLine();
             bw.close();
-        }catch (IOException e) {
-            userInputLBL.setText("Save error");
-        }
+            chosenMeal.clear();
+    }catch(IOException e) {
+        JOptionPane.showMessageDialog(this, "Save error");
+    }
     }//GEN-LAST:event_addBTNActionPerformed
 
     private void backToInfoBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backToInfoBTNActionPerformed
@@ -391,22 +422,32 @@ public class WeeklyBudgetGUI extends javax.swing.JFrame {
     private void enterBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_enterBTNActionPerformed
         // TODO add your handling code here:
         try {
-            weeklyBudget = Double.parseDouble(userInputTF.getText().trim());
-            if (weeklyBudget <= 0) {
-                return;
-            }
-            chosenMeal.clear();
-            String menuList = "";
-            for (int i = 0; i < mealNames.length; i++) {
-                menuList += (i + 1) + "." + mealNames[i] + "\n€" + mealPrices[i] + "\n";
-            }
-            menuTA.setText(menuList);
-            jPanel2.setVisible(true);
-            menuTA.setVisible(true);
-        } catch (NumberFormatException e) {
-            JOptionPane.showMessageDialog(this, "Please enter an estimate amount willing to spend for your budget");
+            String rawBudget = userInputTF.getText().trim().replace("€", "").trim();
+            if (rawBudget.isEmpty()) {
+            weeklyBudget = Double.parseDouble(rawBudget);
+            return;
         }
-       
+            if (weeklyBudget <= 0) {
+                JOptionPane.showMessageDialog(this, "Please enter a budget greater than 0");
+                return;
+        }
+            userInputTF.setText("");
+            chosenMeal.clear();
+            extraDetailsTA.setText("");
+            extraDetailsTA.setVisible(false);
+
+            StringBuilder menuBuilder = new StringBuilder();
+                for (int i = 0; i < mealNames.length; i++) {
+                    menuBuilder.append(i + 1).append(".").append(mealNames[i])
+                    .append("\n€").append(mealPrices[i]).append("\n");
+            }
+
+                menuTA.setText(menuBuilder.toString());
+                jPanel2.setVisible(true);
+                menuTA.setVisible(true);
+            }catch(NumberFormatException e) {
+                JOptionPane.showMessageDialog(this, "Please enter an estimate amount willing to spend for your budget");
+        }
     }//GEN-LAST:event_enterBTNActionPerformed
 
     private void moreThanSixRBActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_moreThanSixRBActionPerformed
@@ -465,9 +506,11 @@ public class WeeklyBudgetGUI extends javax.swing.JFrame {
     private javax.swing.JLabel budgetTitleLBL;
     private javax.swing.JButton enterBTN;
     private javax.swing.JTextField enterMealTF;
+    private javax.swing.JTextArea extraDetailsTA;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JRadioButton lessThan4RB;
     private javax.swing.JRadioButton lessThanSixRB;
     private javax.swing.JTextArea menuTA;
